@@ -17,9 +17,19 @@ const { media } = dossier;
 				<h2 class="brutal-h2">
 					<Bi text={media.headline} />
 				</h2>
-				<p class="swiss-lead">
-					<Bi text={media.intro} />
-				</p>
+				<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+					<p class="swiss-lead">
+						<Bi text={media.intro} />
+					</p>
+					<a
+						class="btn btn-pink-solid btn-xs no-print"
+						href="https://www.youtube.com/@AcidMusgo?sub_confirmation=1"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Bi text={{ es: 'Suscribirse en YouTube', en: 'Subscribe on YouTube' }} /> ↗
+					</a>
+				</div>
 			</div>
 
 			<div class="media-grid">

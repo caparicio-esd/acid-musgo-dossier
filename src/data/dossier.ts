@@ -631,7 +631,7 @@ export const dossier = {
 			{
 				label: 'YouTube',
 				detail: '@AcidMusgo',
-				url: 'https://www.youtube.com/@AcidMusgo',
+				url: 'https://www.youtube.com/@AcidMusgo?sub_confirmation=1',
 			},
 			{
 				label: 'Eat the Rich (Live)',

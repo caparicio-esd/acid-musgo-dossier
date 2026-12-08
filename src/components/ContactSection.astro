@@ -82,6 +82,26 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 					<span class="meta-label">
 						<Bi text={{ es: 'Redes y carpeta de prensa', en: 'Socials & press folder' }} />
 					</span>
+
+					<div class="download-links no-print" style="margin-top: 0.9rem;">
+						<a
+							class="btn btn-ink btn-xs"
+							href="https://www.instagram.com/acid_musgo/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Bi text={{ es: 'Seguir en Instagram', en: 'Follow on Instagram' }} /> ↗
+						</a>
+						<a
+							class="btn btn-outline-ink btn-xs"
+							href="https://www.youtube.com/@AcidMusgo?sub_confirmation=1"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Bi text={{ es: 'Suscribirse en YouTube', en: 'Subscribe on YouTube' }} /> ↗
+						</a>
+					</div>
+
 					<ul class="dir-list">
 						{
 							contact.links.map((link) => (
@@ -100,7 +120,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 											<span class="print-only print-inline-url">
 												{link.url.includes('drive.google.com')
 													? 'drive.google.com · Press Kit HD (clic)'
-													: link.url.replace('https://', '').replace('www.', '')}
+													: link.url
+															.replace('https://', '')
+															.replace('www.', '')
+															.split('?')[0]}
 											</span>
 										</div>
 										<span aria-hidden="true" style="font-family: var(--font-mono);">↗</span>
