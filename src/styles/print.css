@@ -1,0 +1,830 @@
+/*
+ * AcidMusgø — Dedicated Swiss Editorial A4 Print Edition (6 pages exact)
+ * Page 1: Full-bleed Acid Moss Cover
+ * Page 2: 01 La Propuesta (Full-width Promo Portrait + Short & Full Bio in 2 columns)
+ * Page 3: 02 La Tripulación (2×3 Grid with Expanded Bios + Collaborations)
+ * Page 4: 03 Directo y Música + 04 Escenarios, Fechas y Archivo de 3 Carteles
+ * Page 5: 05 Rider Técnico (Standalone 1-sheet FOH Stage Plot + 17-Channel Patch List)
+ * Page 6: 06 Contratación, Enlaces y Contraportada Verde Musgo / Rosa Ácido
+ */
+
+@media print {
+	@page {
+		size: A4 portrait;
+		margin: 0;
+	}
+
+	*,
+	*::before,
+	*::after {
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+		box-shadow: none !important;
+		text-shadow: none !important;
+		animation: none !important;
+		transition: none !important;
+	}
+
+	html,
+	body {
+		width: 210mm;
+		margin: 0 !important;
+		padding: 0 !important;
+		background: var(--paper) !important;
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	.site-nav,
+	.no-print,
+	.moss-shader-canvas,
+	.poster-lightbox,
+	.station-inspector,
+	.rider-filters-bar,
+	.download-bar {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block !important;
+	}
+
+	/* Garantizar visibilidad total de elementos con reveal y <details> */
+	[data-reveal],
+	html.has-reveal [data-reveal] {
+		opacity: 1 !important;
+		transform: none !important;
+		clip-path: none !important;
+	}
+
+	:where(html.has-reveal [data-reveal='shutter']) img {
+		transform: none !important;
+	}
+
+	details > summary {
+		display: none !important;
+	}
+
+	details::details-content {
+		display: block !important;
+		content-visibility: visible !important;
+	}
+
+	/* =========================================================
+	   PÁGINA 1 — PORTADA A SANGRE (210mm × 297mm)
+	   ========================================================= */
+	.hero {
+		height: 297mm !important;
+		min-height: 297mm !important;
+		max-height: 297mm !important;
+		padding-top: 0 !important;
+		border-bottom: 0 !important;
+		break-after: page;
+		page-break-after: always;
+		/* Emulación estática de alta nitidez del shader de musgo líquido ácido */
+		background:
+			radial-gradient(125mm 95mm at 14% 16%, rgba(143, 71, 245, 0.42), transparent 64%),
+			radial-gradient(115mm 95mm at 88% 34%, rgba(252, 122, 199, 0.44), transparent 62%),
+			radial-gradient(110mm 90mm at 78% 76%, rgba(181, 250, 61, 0.32), transparent 60%),
+			radial-gradient(105mm 85mm at 24% 80%, rgba(36, 232, 189, 0.22), transparent 62%),
+			radial-gradient(95mm 80mm at 58% 18%, rgba(252, 94, 41, 0.26), transparent 60%),
+			radial-gradient(140mm 120mm at 50% 48%, rgba(14, 60, 42, 0.85), rgba(6, 24, 17, 0.98)),
+			#061811 !important;
+	}
+
+	.hero-chrome-top,
+	.hero-stage,
+	.hero-chrome-bottom {
+		max-width: none !important;
+		padding-inline: 12mm !important;
+	}
+
+	.hero-chrome-top {
+		padding-block: 7mm 5mm !important;
+		font-size: 7.5pt !important;
+	}
+
+	.hero-stage {
+		padding-block: 10mm !important;
+	}
+
+	.hero-brutal-word {
+		font-size: 108pt !important;
+		line-height: 0.9 !important;
+		transform: none !important;
+		color: rgba(242, 240, 234, 0.12) !important;
+	}
+
+	.hero-brutal-word.is-offset {
+		color: transparent !important;
+		-webkit-text-stroke: 1.2pt rgba(247, 173, 210, 0.34) !important;
+	}
+
+	.hero-centerpiece {
+		padding: 14mm 18mm !important;
+		gap: 7mm !important;
+		transform: none !important;
+		opacity: 1 !important;
+	}
+
+	.hero-logo-main {
+		width: 96mm !important;
+		filter: none !important;
+	}
+
+	.hero-genre-line {
+		font-size: 10.6pt !important;
+		letter-spacing: 0.14em !important;
+		white-space: nowrap !important;
+	}
+
+	.hero-chrome-bottom {
+		background: rgba(6, 24, 17, 0.72) !important;
+		padding-bottom: 6mm !important;
+	}
+
+	.hero-bottom-grid {
+		grid-template-columns: 1.3fr 0.95fr 0.95fr !important;
+	}
+
+	.hero-bottom-cell {
+		padding: 5.5mm 5mm !important;
+		border-bottom: 0 !important;
+		border-right: 1px solid var(--line-dark) !important;
+	}
+
+	.hero-bottom-cell:first-child {
+		padding-left: 0 !important;
+	}
+
+	.hero-bottom-cell:last-child {
+		padding-right: 0 !important;
+		border-right: 0 !important;
+		justify-content: flex-end;
+	}
+
+	.hero-tagline-text {
+		font-size: 8.8pt !important;
+		line-height: 1.48 !important;
+	}
+
+	.hero-kpi-strip {
+		display: grid !important;
+		gap: 1.4mm !important;
+		font-size: 7.2pt !important;
+		line-height: 1.35 !important;
+	}
+
+	.hero-print-contact {
+		display: grid;
+		gap: 1.2mm;
+		text-align: right;
+		font-family: var(--font-mono);
+		font-size: 7.5pt;
+		line-height: 1.4;
+		color: var(--ink-dark);
+	}
+
+	.hero-print-contact strong {
+		color: var(--pink);
+		font-size: 8.2pt;
+	}
+
+	/* =========================================================
+	   SISTEMA DE RETÍCULA SUIZA FORZADO PARA A4 (24mm + 1fr)
+	   ========================================================= */
+	.swiss-band {
+		border-bottom: 0 !important;
+	}
+
+	.swiss-shell {
+		max-width: none !important;
+		width: 210mm !important;
+		grid-template-columns: 23mm 1fr !important;
+	}
+
+	.swiss-rail {
+		flex-direction: column !important;
+		align-items: flex-start !important;
+		justify-content: space-between !important;
+		padding: 10mm 4mm 10mm 6mm !important;
+		border-bottom: 0 !important;
+		border-right: 1px solid var(--line) !important;
+	}
+
+	.swiss-band.is-dark .swiss-rail {
+		border-right-color: var(--line-dark) !important;
+	}
+
+	.rail-num {
+		font-size: 32pt !important;
+		line-height: 0.92 !important;
+	}
+
+	.rail-label {
+		writing-mode: vertical-rl !important;
+		transform: rotate(180deg) !important;
+		align-self: center !important;
+		font-size: 6.8pt !important;
+	}
+
+	.swiss-head {
+		padding: 9mm 11mm 6.5mm 9mm !important;
+		gap: 2.5mm !important;
+	}
+
+	.brutal-h2 {
+		font-size: 24pt !important;
+		line-height: 1.08 !important;
+		max-width: 28ch !important;
+	}
+
+	.swiss-lead {
+		font-size: 8.8pt !important;
+		line-height: 1.5 !important;
+		max-width: 72ch !important;
+	}
+
+	.meta-label {
+		font-size: 6.4pt !important;
+		line-height: 1.35 !important;
+	}
+
+	/* =========================================================
+	   PÁGINA 2 — 01 LA PROPUESTA (FOTO + BIO CORTA + EXTENDIDA)
+	   ========================================================= */
+	#propuesta {
+		height: 297mm !important;
+		max-height: 297mm !important;
+		overflow: hidden;
+		break-after: page;
+		page-break-after: always;
+	}
+
+	#propuesta .swiss-shell {
+		height: 297mm !important;
+	}
+
+	#propuesta .swiss-head {
+		padding: 7.5mm 11mm 5mm 9mm !important;
+	}
+
+	#propuesta .about-grid {
+		grid-template-columns: 1fr !important;
+	}
+
+	/* Foto promocional arriba a todo ancho editorial */
+	#propuesta .about-aside {
+		order: -1;
+		border-bottom: 1px solid var(--line);
+	}
+
+	#propuesta .editorial-photo-cell img {
+		height: 82mm !important;
+		min-height: 82mm !important;
+		max-height: 82mm !important;
+		aspect-ratio: auto !important;
+		object-fit: cover !important;
+		object-position: center 26% !important;
+	}
+
+	#propuesta .editorial-photo-caption {
+		padding: 2.5mm 11mm 2.5mm 9mm !important;
+		font-size: 6.5pt !important;
+	}
+
+	#propuesta .about-main {
+		border-right: 0 !important;
+		padding: 6mm 11mm 9mm 9mm !important;
+		gap: 4mm !important;
+	}
+
+	#propuesta .bio-header-bar {
+		padding-bottom: 2.2mm !important;
+	}
+
+	#propuesta .bio-short {
+		font-size: 9.6pt !important;
+		line-height: 1.54 !important;
+		max-width: none !important;
+		font-weight: 500;
+	}
+
+	#propuesta .bio-details {
+		border-top: 1px solid var(--line) !important;
+		padding-top: 4mm !important;
+	}
+
+	#propuesta .bio-extended {
+		margin-top: 0 !important;
+		max-width: none !important;
+		font-size: 8.5pt !important;
+		line-height: 1.54 !important;
+	}
+
+	html[data-lang='es'] #propuesta .bio-extended .t-es,
+	html:not([data-lang]) #propuesta .bio-extended .t-es,
+	html[data-lang='en'] #propuesta .bio-extended .t-en {
+		display: block !important;
+		column-count: 2;
+		column-gap: 7mm;
+	}
+
+	#propuesta .bio-extended p {
+		margin-bottom: 3.2mm !important;
+		break-inside: avoid;
+	}
+
+	/* =========================================================
+	   PÁGINA 3 — 02 LA TRIPULACIÓN + COLABORACIONES
+	   ========================================================= */
+	#banda {
+		height: 297mm !important;
+		max-height: 297mm !important;
+		overflow: hidden;
+		break-after: page;
+		page-break-after: always;
+	}
+
+	#banda .swiss-shell {
+		height: 297mm !important;
+	}
+
+	#banda .swiss-content {
+		display: flex !important;
+		flex-direction: column !important;
+		height: 297mm !important;
+	}
+
+	#banda .crew-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	#banda .crew-cell {
+		padding: 4.8mm 7mm 4.5mm 9mm !important;
+		gap: 2.5mm !important;
+		border-right: 1px solid var(--line) !important;
+		border-bottom: 1px solid var(--line) !important;
+		break-inside: avoid;
+	}
+
+	#banda .crew-cell:nth-child(2n) {
+		border-right: 0 !important;
+		padding-right: 11mm !important;
+	}
+
+	#banda .crew-num {
+		font-size: 15pt !important;
+	}
+
+	#banda .crew-pos {
+		font-size: 6pt !important;
+	}
+
+	#banda .crew-name {
+		font-size: 14pt !important;
+		margin: 2mm 0 1mm !important;
+	}
+
+	#banda .crew-role {
+		font-size: 8.2pt !important;
+		line-height: 1.35 !important;
+	}
+
+	#banda .crew-bio {
+		margin-top: 2.2mm !important;
+	}
+
+	#banda .crew-bio-text {
+		margin-top: 0 !important;
+		font-size: 7.7pt !important;
+		line-height: 1.44 !important;
+	}
+
+	#banda .crew-bottom {
+		padding-top: 2.5mm !important;
+		font-size: 6.5pt !important;
+	}
+
+	#banda .crew-collab-bar {
+		flex: 1 !important;
+		align-content: start !important;
+		padding: 6mm 11mm 8mm 9mm !important;
+		gap: 3mm !important;
+	}
+
+	#banda .collab-list {
+		display: grid !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		column-gap: 7mm !important;
+	}
+
+	#banda .collab-row {
+		padding: 2.4mm 0 !important;
+		gap: 1mm 3mm !important;
+	}
+
+	#banda .collab-name {
+		font-size: 9.5pt !important;
+	}
+
+	#banda .collab-note {
+		font-size: 7.4pt !important;
+		line-height: 1.35 !important;
+	}
+
+	#banda .collab-handle {
+		font-size: 6.4pt !important;
+	}
+
+	#banda .collab-tech-note {
+		font-size: 6.6pt !important;
+		line-height: 1.45 !important;
+	}
+
+	/* =========================================================
+	   PÁGINA 4 — 03 DIRECTO + 04 TRAYECTORIA Y 3 CARTELES
+	   ========================================================= */
+	#directo {
+		height: 112mm !important;
+		max-height: 112mm !important;
+		overflow: hidden;
+		border-bottom: 1px solid var(--ink) !important;
+	}
+
+	#directo .swiss-shell {
+		height: 112mm !important;
+	}
+
+	#directo .swiss-rail {
+		padding: 5.5mm 4mm 5.5mm 6mm !important;
+	}
+
+	#directo .rail-label {
+		font-size: 6pt !important;
+	}
+
+	#directo .swiss-head {
+		padding: 5mm 11mm 3.5mm 9mm !important;
+		gap: 1.2mm !important;
+	}
+
+	#directo .brutal-h2 {
+		font-size: 16.5pt !important;
+	}
+
+	#directo .swiss-lead {
+		font-size: 7.5pt !important;
+	}
+
+	#directo .media-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	#directo .media-cell {
+		padding: 3.5mm 7mm 4mm 9mm !important;
+		gap: 2mm !important;
+		border-bottom: 0 !important;
+		border-right: 1px solid var(--line-dark) !important;
+	}
+
+	#directo .media-cell:last-child {
+		border-right: 0 !important;
+		padding-right: 11mm !important;
+	}
+
+	#directo .media-cell > div:first-child {
+		gap: 2mm !important;
+	}
+
+	#directo .video-embed {
+		height: 36mm !important;
+		aspect-ratio: auto !important;
+	}
+
+	#directo .video-facade::after {
+		display: none !important;
+	}
+
+	#directo .media-title {
+		font-size: 12.5pt !important;
+		margin-bottom: 0.8mm !important;
+	}
+
+	#directo .media-sub {
+		font-size: 7pt !important;
+		line-height: 1.32 !important;
+		margin-bottom: 0.8mm !important;
+	}
+
+	#directo .media-credits {
+		font-size: 6pt !important;
+		line-height: 1.32 !important;
+	}
+
+	.print-url-chip {
+		display: inline-block !important;
+		font-family: var(--font-mono);
+		font-size: 6.6pt;
+		font-weight: 600;
+		color: var(--pink) !important;
+		letter-spacing: 0.04em;
+	}
+
+	#trayectoria {
+		height: 185mm !important;
+		max-height: 185mm !important;
+		overflow: hidden;
+		break-after: page;
+		page-break-after: always;
+	}
+
+	#trayectoria .swiss-shell {
+		height: 185mm !important;
+	}
+
+	#trayectoria .swiss-rail {
+		padding: 5.5mm 4mm 6mm 6mm !important;
+	}
+
+	#trayectoria .swiss-head {
+		padding: 4.5mm 11mm 3.2mm 9mm !important;
+		gap: 1mm !important;
+	}
+
+	#trayectoria .brutal-h2 {
+		font-size: 16.5pt !important;
+	}
+
+	#trayectoria .swiss-lead {
+		font-size: 7.5pt !important;
+	}
+
+	#trayectoria .track-top-grid {
+		grid-template-columns: 1.38fr 0.62fr !important;
+	}
+
+	#trayectoria .track-milestones {
+		border-right: 1px solid var(--line) !important;
+	}
+
+	#trayectoria .milestone-row {
+		padding: 2.8mm 7mm 2.8mm 9mm !important;
+		gap: 1mm !important;
+	}
+
+	#trayectoria .milestone-venue {
+		font-size: 11.8pt !important;
+		margin-top: 0.8mm !important;
+	}
+
+	#trayectoria .milestone-row p {
+		font-size: 7.1pt !important;
+		line-height: 1.34 !important;
+	}
+
+	#trayectoria .tag-soldout {
+		font-size: 5.6pt !important;
+		padding: 1.1mm 2mm !important;
+	}
+
+	#trayectoria .specs-aside-head {
+		padding: 2.3mm 11mm 2.3mm 6mm !important;
+	}
+
+	#trayectoria .spec-stack-row {
+		padding: 2.3mm 11mm 2.3mm 6mm !important;
+	}
+
+	#trayectoria .spec-val {
+		margin-top: 0.8mm !important;
+		font-size: 7.3pt !important;
+		line-height: 1.32 !important;
+	}
+
+	#trayectoria .poster-archive-bar {
+		padding: 2.2mm 11mm 2.2mm 9mm !important;
+	}
+
+	#trayectoria .poster-grid-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+
+	#trayectoria .poster-tile {
+		padding: 3.2mm 5mm 3.5mm 5mm !important;
+		gap: 1.8mm !important;
+		border-bottom: 0 !important;
+		border-right: 1px solid var(--line) !important;
+	}
+
+	#trayectoria .poster-tile:first-child {
+		padding-left: 9mm !important;
+	}
+
+	#trayectoria .poster-tile:last-child {
+		border-right: 0 !important;
+		padding-right: 11mm !important;
+	}
+
+	#trayectoria .poster-zoom-btn {
+		aspect-ratio: auto !important;
+		height: 55mm !important;
+	}
+
+	#trayectoria .poster-tile-foot {
+		padding-top: 1.8mm !important;
+		gap: 0.5mm !important;
+	}
+
+	#trayectoria .poster-tile-venue {
+		font-size: 9.2pt !important;
+	}
+
+	/* =========================================================
+	   PÁGINA 5 — 05 RIDER TÉCNICO (HOJA FOH INDEPENDIENTE)
+	   ========================================================= */
+	#rider {
+		height: 297mm !important;
+		max-height: 297mm !important;
+		overflow: hidden;
+		break-before: page;
+		page-break-before: always;
+		break-after: page;
+		page-break-after: always;
+	}
+
+	#rider .swiss-shell {
+		height: 297mm !important;
+	}
+
+	#rider .swiss-head {
+		padding: 8mm 11mm 5mm 9mm !important;
+		gap: 1.8mm !important;
+	}
+
+	#rider .brutal-h2 {
+		font-size: 21pt !important;
+	}
+
+	#rider .rider-toolbar {
+		padding: 4mm 11mm 4mm 9mm !important;
+	}
+
+	#rider .rider-kpi-strip {
+		font-size: 7.4pt !important;
+		gap: 2mm 8mm !important;
+	}
+
+	/* Plano arriba a ancho completo + Patch List en 2 columnas debajo */
+	#rider .rider-split {
+		grid-template-columns: 1fr !important;
+	}
+
+	#rider .stage-pane {
+		padding: 4.5mm 11mm 5mm 9mm !important;
+		border-right: 0 !important;
+		border-bottom: 1px solid var(--line-dark) !important;
+	}
+
+	#rider .stage-axis {
+		font-size: 6pt !important;
+		padding-block: 1.5mm !important;
+	}
+
+	#rider .stage-svg {
+		max-height: 114mm !important;
+		width: auto !important;
+		margin-inline: auto !important;
+	}
+
+	#rider .stage-station,
+	#rider .patch-row {
+		opacity: 1 !important;
+	}
+
+	#rider .patch-head {
+		padding: 3.5mm 11mm 3.5mm 9mm !important;
+		font-size: 6.8pt !important;
+	}
+
+	#rider .patch-list {
+		max-height: none !important;
+		overflow: visible !important;
+		display: grid !important;
+		grid-auto-flow: column !important;
+		grid-template-rows: repeat(9, auto) !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		padding: 1.5mm 11mm 5mm 9mm !important;
+		column-gap: 9mm !important;
+	}
+
+	#rider .patch-row {
+		padding: 2.1mm 1.5mm !important;
+		grid-template-columns: 26px 1fr auto !important;
+		gap: 3mm !important;
+		border-bottom: 1px solid rgba(241, 239, 234, 0.14) !important;
+	}
+
+	#rider .patch-num {
+		font-size: 7.4pt !important;
+	}
+
+	#rider .patch-name {
+		font-size: 7.8pt !important;
+	}
+
+	#rider .patch-source {
+		font-size: 6.2pt !important;
+	}
+
+	/* =========================================================
+	   PÁGINA 6 — 06 CONTRATACIÓN Y CONTRAPORTADA
+	   ========================================================= */
+	#contacto {
+		height: 185mm !important;
+		max-height: 185mm !important;
+		overflow: hidden;
+		border-bottom: 1px solid var(--ink) !important;
+	}
+
+	#contacto .swiss-shell {
+		height: 185mm !important;
+	}
+
+	#contacto .swiss-content {
+		display: flex !important;
+		flex-direction: column !important;
+		height: 185mm !important;
+	}
+
+	#contacto .contact-email-band {
+		padding: 8mm 11mm 8mm 9mm !important;
+	}
+
+	#contacto .contact-email-huge {
+		font-size: 28pt !important;
+	}
+
+	#contacto .contact-cols {
+		flex: 1 !important;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+
+	#contacto .contact-col {
+		padding: 6.5mm 8mm 6.5mm 9mm !important;
+		border-bottom: 0 !important;
+		border-right: 1px solid var(--line) !important;
+	}
+
+	#contacto .contact-col:last-child {
+		border-right: 0 !important;
+		padding-right: 11mm !important;
+	}
+
+	#contacto .dir-row {
+		padding: 3.4mm 0 !important;
+	}
+
+	.print-inline-url {
+		display: block !important;
+		margin-top: 0.8mm;
+		font-family: var(--font-mono);
+		font-size: 6.2pt;
+		color: var(--moss);
+		word-break: break-all;
+	}
+
+	.site-footer {
+		height: 112mm !important;
+		max-height: 112mm !important;
+		padding: 16mm 12mm !important;
+		display: flex !important;
+		align-items: center !important;
+		background: var(--moss) !important;
+		color: var(--pink) !important;
+	}
+
+	.footer-inner {
+		width: 100%;
+		padding-inline: 0 !important;
+		align-items: center !important;
+	}
+
+	.footer-brand-block {
+		align-items: center !important;
+		gap: 12mm !important;
+	}
+
+	.footer-logo-big {
+		width: 58mm !important;
+	}
+
+	.footer-slogan {
+		font-size: 26pt !important;
+		margin-bottom: 3mm !important;
+	}
+
+	.footer-meta {
+		font-size: 7.5pt !important;
+	}
+}

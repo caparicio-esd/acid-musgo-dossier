@@ -23,8 +23,16 @@ const channelsJson = JSON.stringify(rider.channels);
 				<h2 class="brutal-h2">
 					<Bi text={rider.headline} />
 				</h2>
-				<p class="swiss-lead">
+				<p class="swiss-lead no-print">
 					<Bi text={rider.intro} />
+				</p>
+				<p class="swiss-lead print-only">
+					<Bi
+						text={{
+							es: 'Plano de escenario (vista desde FOH) y patch list completa de 17 canales, 6 envíos de monitores, 3 tomas 230V y 2 cajas D.I.',
+							en: 'Stage plot (FOH perspective) and full 17-channel input list, 6 monitor sends, 3× 230V power drops, and 2× D.I. boxes.',
+						}}
+					/>
 				</p>
 			</div>
 
@@ -599,6 +607,14 @@ const channelsJson = JSON.stringify(rider.channels);
 		}
 
 		window.addEventListener('acid-lang-change', render);
+		window.addEventListener('acid-print-prepare', () => {
+			activeStationId = null;
+			activeCategory = 'all';
+			document.querySelectorAll('.layer-monitors, .layer-power').forEach((node) => {
+				node.classList.remove('layer-hidden');
+			});
+			render();
+		});
 		render();
 	})();
 </script>

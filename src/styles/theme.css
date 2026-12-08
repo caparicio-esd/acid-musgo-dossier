@@ -2030,31 +2030,10 @@ html.has-reveal [data-reveal='shutter'].is-revealed {
 }
 
 /* =========================================================
-   IMPRESIÓN / PDF LIMPIO
+   UTILIDADES DE VISIBILIDAD PRINT
    ========================================================= */
-@media print {
-	.site-nav,
-	.no-print,
-	.moss-shader-canvas {
-		display: none !important;
-	}
-
-	[data-reveal] {
-		opacity: 1 !important;
-		transform: none !important;
-		clip-path: none !important;
-	}
-
-	.hero {
-		min-height: auto;
-		background: var(--moss) !important;
-		padding-top: 0;
-	}
-
-	.patch-list {
-		max-height: none;
-		overflow: visible;
-	}
+.print-only {
+	display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

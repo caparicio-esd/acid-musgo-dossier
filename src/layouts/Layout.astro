@@ -1,5 +1,6 @@
 ---
 import '../styles/theme.css';
+import '../styles/print.css';
 
 interface Props {
 	title: string;
@@ -48,5 +49,38 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 	</head>
 	<body>
 		<slot />
+		<script is:inline>
+			(() => {
+				const openAllForPrint = () => {
+					document.querySelectorAll('details').forEach((el) => {
+						if (!el.hasAttribute('open')) {
+							el.setAttribute('data-print-opened', 'true');
+							el.setAttribute('open', '');
+						}
+					});
+					window.dispatchEvent(new CustomEvent('acid-print-prepare'));
+				};
+
+				const restoreAfterPrint = () => {
+					document.querySelectorAll('details[data-print-opened="true"]').forEach((el) => {
+						el.removeAttribute('open');
+						el.removeAttribute('data-print-opened');
+					});
+				};
+
+				window.addEventListener('beforeprint', openAllForPrint);
+				window.addEventListener('afterprint', restoreAfterPrint);
+
+				// Headless Chrome --print-to-pdf loads directly in print media
+				const mq = window.matchMedia('print');
+				if (mq.matches) {
+					openAllForPrint();
+				}
+				mq.addEventListener?.('change', (e) => {
+					if (e.matches) openAllForPrint();
+					else restoreAfterPrint();
+				});
+			})();
+		</script>
 	</body>
 </html>

@@ -62,6 +62,19 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 								</li>
 							))
 						}
+						<li class="print-only">
+							<a class="dir-row" href="https://acidmusgo.com">
+								<div>
+									<span class="meta-label" style="margin-bottom: 0.1rem;">
+										<Bi text={{ es: 'Dossier web interactivo', en: 'Interactive web press kit' }} />
+									</span>
+									<strong style="font-family: var(--font-mono); font-size: 0.95rem;">
+										acidmusgo.com
+									</strong>
+								</div>
+								<span class="meta-label">WEB ↗</span>
+							</a>
+						</li>
 					</ul>
 				</div>
 
@@ -84,6 +97,11 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 												{typeof link.label === 'string' ? link.label : <Bi text={link.label} />}
 											</strong>
 											<span class="meta-label">{link.detail}</span>
+											<span class="print-only print-inline-url">
+												{link.url.includes('drive.google.com')
+													? 'drive.google.com · Press Kit HD (clic)'
+													: link.url.replace('https://', '').replace('www.', '')}
+											</span>
 										</div>
 										<span aria-hidden="true" style="font-family: var(--font-mono);">↗</span>
 									</a>

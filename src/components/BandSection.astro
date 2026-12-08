@@ -17,8 +17,16 @@ const { band } = dossier;
 				<h2 class="brutal-h2">
 					<Bi text={band.headline} />
 				</h2>
-				<p class="swiss-lead">
+				<p class="swiss-lead no-print">
 					<Bi text={band.intro} />
+				</p>
+				<p class="swiss-lead print-only">
+					<Bi
+						text={{
+							es: 'Formación principal, rol de cada integrante sobre el escenario y colaboraciones habituales en directo.',
+							en: 'Core band lineup, individual stage roles, and regular live & studio collaborators.',
+						}}
+					/>
 				</p>
 			</div>
 

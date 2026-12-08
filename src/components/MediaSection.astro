@@ -69,14 +69,17 @@ const { media } = dossier;
 								</div>
 							</div>
 
-							<div>
+							<div class="media-link-row">
 								<a
-									class="btn btn-outline-light btn-xs"
+									class="btn btn-outline-light btn-xs no-print"
 									href={item.url}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
 									<Bi text={item.ctaLabel} /> ↗
+								</a>
+								<a class="print-only print-url-chip" href={item.url}>
+									▶ {item.url.replace('https://', '')}
 								</a>
 							</div>
 						</article>
