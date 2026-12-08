@@ -12,6 +12,7 @@
 <script is:inline>
 	(() => {
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 900;
 		const progressBar = document.getElementById('scroll-progress-bar');
 		const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
 		const sections = navLinks
@@ -22,7 +23,7 @@
 			})
 			.filter(Boolean);
 
-		// 1. Scroll progress bar + Hero subtle parallax + Active nav tracking
+		// 1. Scroll progress bar + Desktop-only subtle Hero parallax + Active nav tracking
 		const hero = document.getElementById('inicio');
 		const heroWords = Array.from(document.querySelectorAll('.hero-brutal-word'));
 		const heroCenter = document.querySelector('.hero-centerpiece');
@@ -40,8 +41,8 @@
 					progressBar.style.transform = `scaleX(${ratio})`;
 				}
 
-				// Subtle Hero parallax while hero is in viewport
-				if (!reducedMotion && hero) {
+				// Subtle Hero parallax on desktop only (keeps mobile touch-scroll 100% native)
+				if (!reducedMotion && !isTouch && hero) {
 					const heroH = hero.offsetHeight || 1;
 					if (scrollY <= heroH * 1.15) {
 						const p = Math.min(1, Math.max(0, scrollY / heroH));

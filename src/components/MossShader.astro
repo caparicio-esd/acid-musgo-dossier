@@ -1,9 +1,11 @@
 ---
 /**
- * Custom WebGL GLSL Fragment Shader — Acid Liquid Moss
- * Deep velvety moss base + multi-hue acid fluid marbling
- * (acid lime, bubblegum magenta, tangerine coral, ultraviolet & electric teal)
- * + micro-moss tactile relief + pointer-reactive liquid ripples.
+ * Custom WebGL GLSL Fragment Shader — Acid Liquid Moss (Mobile-Optimized)
+ * - Single-pass domain-warped fBM (~5x fewer noise ops than multi-pass normals)
+ * - Adaptive resolution scaling (0.38x smooth fluid on mobile, 0.72x on desktop)
+ * - Adaptive octave count (3 on mobile, 4 on desktop) & 24fps cap on touch devices
+ * - Auto-pauses during touch drag & scroll so Android scroll stays 100% native
+ * - Built-in FPS watchdog: freezes cleanly on the rendered moss frame if GPU is slow
  */
 ---
 
@@ -14,11 +16,30 @@
 		const canvas = document.getElementById('acid-moss-shader');
 		if (!(canvas instanceof HTMLCanvasElement)) return;
 
+		const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+		const isSmallScreen = window.innerWidth < 900;
+		const lowCores = (navigator.hardwareConcurrency || 8) <= 4;
+		const isMobileTier = isCoarsePointer || isSmallScreen || lowCores;
+
 		const gl =
-			canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }) ||
-			canvas.getContext('experimental-webgl');
+			canvas.getContext('webgl', {
+				antialias: false,
+				alpha: false,
+				depth: false,
+				stencil: false,
+				preserveDrawingBuffer: true,
+				powerPreference: 'low-power',
+			}) ||
+			canvas.getContext('experimental-webgl', {
+				antialias: false,
+				alpha: false,
+				preserveDrawingBuffer: true,
+			});
 
 		if (!gl) return;
+
+		const octaves = isMobileTier ? 3 : 4;
+		const precisionLine = isMobileTier ? 'precision mediump float;' : 'precision highp float;';
 
 		const vertSrc = `
 			attribute vec2 a_pos;
@@ -28,17 +49,18 @@
 		`;
 
 		const fragSrc = `
-			precision highp float;
+			${precisionLine}
 
 			uniform vec2 u_res;
 			uniform float u_time;
 			uniform vec2 u_mouse;
 			uniform float u_mouseStrength;
 
+			// Float16/mediump-safe hash (never overflows on mobile Mali/Adreno GPUs)
 			float hash(vec2 p) {
-				p = fract(p * vec2(123.34, 456.21));
-				p += dot(p, p + 45.32);
-				return fract(p.x * p.y);
+				vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+				p3 += dot(p3, p3.yzx + 19.19);
+				return fract((p3.x + p3.y) * p3.z);
 			}
 
 			float noise(vec2 p) {
@@ -56,34 +78,20 @@
 
 			float fbm(vec2 p) {
 				float v = 0.0;
-				float a = 0.52;
-				for (int i = 0; i < 5; i++) {
+				float a = 0.54;
+				for (int i = 0; i < ${octaves}; i++) {
 					v += a * noise(p);
-					p = ROT * p * 2.04 + vec2(1.7, 9.2);
+					p = ROT * p * 2.03 + vec2(1.7, 9.2);
 					a *= 0.5;
 				}
 				return v;
 			}
 
-			// Organic velvety moss micro-texture
+			// Fast 2-layer velvety moss micro-relief (cheap on mobile)
 			float mossMicro(vec2 p) {
-				float m1 = noise(p * 18.0);
-				float m2 = noise(ROT * p * 40.0 + vec2(4.2, 1.8));
-				float m3 = noise(p * 84.0 - vec2(2.1, 7.3));
-				return m1 * 0.5 + m2 * 0.33 + m3 * 0.17;
-			}
-
-			// Iterative domain warp for organic marbled fluid currents
-			float liquidField(vec2 p, float t, out vec2 q, out vec2 r) {
-				q = vec2(
-					fbm(p + vec2(0.0, 0.0) + t * 0.12),
-					fbm(p + vec2(5.2, 1.3) - t * 0.10)
-				);
-				r = vec2(
-					fbm(p + 3.7 * q + vec2(1.7, 9.2) + t * 0.15),
-					fbm(p + 3.7 * q + vec2(8.3, 2.8) - t * 0.13)
-				);
-				return fbm(p + 3.4 * r);
+				float m1 = noise(p * 16.0);
+				float m2 = noise(ROT * p * 34.0 + vec2(4.2, 1.8));
+				return m1 * 0.62 + m2 * 0.38;
 			}
 
 			void main() {
@@ -91,73 +99,71 @@
 				float aspect = u_res.x / max(u_res.y, 1.0);
 				vec2 p = (uv - 0.5) * vec2(aspect, 1.0) * 2.2;
 
-				// Interactive liquid ripple on pointer movement
-				vec2 m = (u_mouse - 0.5) * vec2(aspect, 1.0) * 2.2;
-				vec2 toMouse = p - m;
-				float dist = length(toMouse);
-				float ripple = exp(-dist * 2.2) * u_mouseStrength;
-				p += normalize(toMouse + 0.0001) * sin(dist * 7.5 - u_time * 3.0) * 0.085 * ripple;
+				// Interactive liquid ripple (desktop pointer only)
+				if (u_mouseStrength > 0.005) {
+					vec2 m = (u_mouse - 0.5) * vec2(aspect, 1.0) * 2.2;
+					vec2 toMouse = p - m;
+					float dist = length(toMouse);
+					float ripple = exp(-dist * 2.2) * u_mouseStrength;
+					p += normalize(toMouse + 0.0001) * sin(dist * 7.2 - u_time * 2.8) * 0.08 * ripple;
+				}
 
-				float t = u_time * 0.44;
-				vec2 q, r;
-				float f = liquidField(p, t, q, r);
+				float t = u_time * 0.42;
 
-				// Surface normals for glossy wet-moss liquid relief
-				float eps = 0.015;
-				vec2 qx, rx, qy, ry;
-				float fx = liquidField(p + vec2(eps, 0.0), t, qx, rx);
-				float fy = liquidField(p + vec2(0.0, eps), t, qy, ry);
-				vec3 normal = normalize(vec3((f - fx) * 4.5, (f - fy) * 4.5, 0.52));
-				vec3 lightDir = normalize(vec3(-0.32, 0.54, 0.78));
-				float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
-				float spec = pow(clamp(dot(reflect(-lightDir, normal), vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 16.0);
+				// Single-pass domain-warped liquid field (no 3x finite-difference cost!)
+				vec2 q = vec2(
+					fbm(p + vec2(0.0, 0.0) + t * 0.12),
+					fbm(p + vec2(5.2, 1.3) - t * 0.10)
+				);
+				vec2 r = vec2(
+					fbm(p + 3.6 * q + vec2(1.7, 9.2) + t * 0.15),
+					fbm(p + 3.6 * q + vec2(8.3, 2.8) - t * 0.13)
+				);
+				float f = fbm(p + 3.3 * r);
 
-				float micro = mossMicro(p + r * 0.6);
+				float micro = mossMicro(p + r * 0.58);
 
-				// 1. Grounding organic moss-green base
-				vec3 colAbyss     = vec3(0.024, 0.095, 0.068); // #061811
-				vec3 colDeepMoss  = vec3(0.055, 0.235, 0.165); // #0E3C2A
-				vec3 colVelvet    = vec3(0.145, 0.385, 0.215); // #256237
+				// Analytic pseudo-relief derived directly from warp gradients (zero extra fbm calls!)
+				float relief = clamp(0.5 + (r.x - q.y) * 0.85 + (f - 0.5) * 0.65, 0.0, 1.0);
+				float sheen = pow(clamp(dot(normalize(r + 0.001), normalize(vec2(-0.4, 0.7))), 0.0, 1.0), 6.0);
 
-				// 2. Acid spectrum currents flowing through the moss
-				vec3 colAcidLime  = vec3(0.710, 0.980, 0.240); // #B5FA3D
-				vec3 colAcidPink  = vec3(0.990, 0.480, 0.780); // #FC7AC7
-				vec3 colTangerine = vec3(0.990, 0.370, 0.160); // #FC5E29
-				vec3 colViolet    = vec3(0.560, 0.280, 0.960); // #8F47F5
-				vec3 colCyanTeal  = vec3(0.140, 0.910, 0.740); // #24E8BD
+				// 1. Grounding deep organic moss base
+				vec3 colAbyss     = vec3(0.024, 0.095, 0.068);
+				vec3 colDeepMoss  = vec3(0.055, 0.235, 0.165);
+				vec3 colVelvet    = vec3(0.145, 0.385, 0.215);
 
-				// Build moss base
+				// 2. Acid liquid filaments
+				vec3 colAcidLime  = vec3(0.710, 0.980, 0.240);
+				vec3 colAcidPink  = vec3(0.990, 0.480, 0.780);
+				vec3 colTangerine = vec3(0.990, 0.370, 0.160);
+				vec3 colViolet    = vec3(0.560, 0.280, 0.960);
+				vec3 colCyanTeal  = vec3(0.140, 0.910, 0.740);
+
 				vec3 col = mix(colAbyss, colDeepMoss, smoothstep(0.10, 0.58, f));
-				col = mix(col, colVelvet, smoothstep(0.32, 0.78, f) * (0.62 + 0.38 * micro));
+				col = mix(col, colVelvet, smoothstep(0.30, 0.78, f) * (0.62 + 0.38 * micro));
 
-				// Swirling independent acid fluid bands driven by orthogonal warp channels
-				float limeBand = smoothstep(0.54, 0.88, f * 0.65 + micro * 0.35) * smoothstep(0.28, 0.80, q.x);
-				float pinkBand = smoothstep(0.56, 0.86, r.x) * smoothstep(0.30, 0.78, 1.0 - q.y);
-				float coralBand = smoothstep(0.60, 0.90, q.y * 0.75 + r.x * 0.35) * smoothstep(0.38, 0.85, f);
-				float violetBand = smoothstep(0.52, 0.85, r.y) * smoothstep(0.22, 0.72, 1.0 - f);
-				float tealBand = smoothstep(0.62, 0.92, (q.x + r.y) * 0.58) * smoothstep(0.32, 0.76, micro);
+				float limeBand   = smoothstep(0.52, 0.86, f * 0.65 + micro * 0.35) * smoothstep(0.26, 0.78, q.x);
+				float pinkBand   = smoothstep(0.54, 0.85, r.x) * smoothstep(0.28, 0.78, 1.0 - q.y);
+				float coralBand  = smoothstep(0.58, 0.89, q.y * 0.75 + r.x * 0.35) * smoothstep(0.36, 0.84, f);
+				float violetBand = smoothstep(0.50, 0.84, r.y) * smoothstep(0.20, 0.72, 1.0 - f);
+				float tealBand   = smoothstep(0.60, 0.90, (q.x + r.y) * 0.58) * smoothstep(0.30, 0.76, micro);
 
-				// Blend acid filaments organically with moss micro-texture preservation
 				col = mix(col, colViolet, violetBand * 0.62);
-				col = mix(col, colCyanTeal, tealBand * 0.50);
+				col = mix(col, colCyanTeal, tealBand * 0.48);
 				col = mix(col, colAcidLime, limeBand * 0.58);
 				col = mix(col, colAcidPink, pinkBand * 0.68);
-				col = mix(col, colTangerine, coralBand * 0.64);
+				col = mix(col, colTangerine, coralBand * 0.62);
 
-				// Subtle chromatic sheen along high-curvature fluid edges
-				float edge = smoothstep(0.12, 0.55, length(vec2(f - fx, f - fy)) * 18.0);
-				col += mix(colAcidLime, colAcidPink, sin(t + r.x * 4.0) * 0.5 + 0.5) * edge * 0.14;
+				// Tactile moss shading + glossy liquid highlights
+				col *= 0.76 + 0.40 * relief;
+				col += mix(colAcidLime, colAcidPink, 0.5) * sheen * 0.11;
 
-				// Wet-moss diffuse + specular lighting
-				col *= 0.74 + 0.42 * diff;
-				col += vec3(0.95, 0.98, 0.92) * spec * 0.14;
-
-				// Gentle dark cradle around center logo & vignette so typography always stays crisp
+				// Center contrast cradle & vignette so white logo always reads sharply
 				float centerDist = length((uv - 0.5) * vec2(1.15, 1.25));
 				float centerCradle = mix(0.76, 1.0, smoothstep(0.08, 0.55, centerDist));
 				float vig = 1.0 - smoothstep(0.42, 1.42, length((uv - 0.5) * vec2(1.1, 1.05)));
 
-				float grain = (hash(gl_FragCoord.xy + fract(u_time) * 19.0) - 0.5) * 0.045;
+				float grain = (hash(uv * 256.0) - 0.5) * 0.04;
 				col = col * centerCradle * (0.62 + 0.44 * vig) + grain;
 
 				gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -210,9 +216,16 @@
 		let height = 0;
 		const resize = () => {
 			const rect = canvas.getBoundingClientRect();
-			const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-			const nextW = Math.max(1, Math.floor(rect.width * dpr));
-			const nextH = Math.max(1, Math.floor(rect.height * dpr));
+			// Render fluid at lower internal resolution (GPU bilinear upscale keeps it silky)
+			const scale = isMobileTier ? 0.36 : Math.min(window.devicePixelRatio || 1, 1) * 0.72;
+			const maxDim = isMobileTier ? 360 : 1080;
+			let nextW = Math.max(1, Math.floor(rect.width * scale));
+			let nextH = Math.max(1, Math.floor(rect.height * scale));
+			if (Math.max(nextW, nextH) > maxDim) {
+				const k = maxDim / Math.max(nextW, nextH);
+				nextW = Math.max(1, Math.floor(nextW * k));
+				nextH = Math.max(1, Math.floor(nextH * k));
+			}
 			if (nextW !== width || nextH !== height) {
 				width = nextW;
 				height = nextH;
@@ -229,60 +242,120 @@
 		let strength = 0.0;
 		let targetStrength = 0.0;
 
-		const hero = canvas.closest('.hero') || canvas;
-		hero.addEventListener(
-			'pointermove',
-			(e) => {
-				const rect = canvas.getBoundingClientRect();
-				targetX = (e.clientX - rect.left) / Math.max(rect.width, 1);
-				targetY = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
-				targetStrength = 1.0;
-			},
-			{ passive: true }
-		);
-		hero.addEventListener(
-			'pointerleave',
-			() => {
-				targetStrength = 0.0;
-			},
-			{ passive: true }
-		);
+		// Only attach interactive pointer ripple on non-touch desktop devices
+		if (!isCoarsePointer) {
+			const hero = canvas.closest('.hero') || canvas;
+			hero.addEventListener(
+				'pointermove',
+				(e) => {
+					if (e.pointerType === 'touch') return;
+					const rect = canvas.getBoundingClientRect();
+					targetX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+					targetY = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
+					targetStrength = 1.0;
+				},
+				{ passive: true }
+			);
+			hero.addEventListener(
+				'pointerleave',
+				() => {
+					targetStrength = 0.0;
+				},
+				{ passive: true }
+			);
+		}
 
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const minFrameMs = isMobileTier ? 42 : 16; // ~24fps on mobile, ~60fps on desktop
 		let visible = true;
+		let isInteracting = false;
+		let frozenByWatchdog = false;
 		let rafId = 0;
+		let lastDraw = 0;
+		let sampleFrames = 0;
+		let slowFrames = 0;
+		let interactTimer = 0;
 		const start = performance.now();
 
-		const draw = (now) => {
+		const renderOnce = (now) => {
 			resize();
 			curX += (targetX - curX) * 0.05;
 			curY += (targetY - curY) * 0.05;
 			strength += (targetStrength - strength) * 0.04;
 
-			const elapsed = reducedMotion ? 16.0 : (now - start) * 0.001 + 14.0;
+			const elapsed = reducedMotion ? 16.0 : ((now - start) * 0.001 + 14.0) % 600.0;
 			gl.uniform2f(uRes, width, height);
 			gl.uniform1f(uTime, elapsed);
 			gl.uniform2f(uMouse, curX, curY);
 			gl.uniform1f(uMouseStrength, strength);
 			gl.drawArrays(gl.TRIANGLES, 0, 6);
+		};
 
-			if (!reducedMotion && visible) {
-				rafId = requestAnimationFrame(draw);
+		const scheduleNext = () => {
+			if (!reducedMotion && !frozenByWatchdog && visible && !isInteracting && !rafId) {
+				rafId = requestAnimationFrame(loop);
 			}
+		};
+
+		const pauseBriefly = () => {
+			if (!isMobileTier) return;
+			isInteracting = true;
+			if (rafId) {
+				cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
+			window.clearTimeout(interactTimer);
+			interactTimer = window.setTimeout(() => {
+				isInteracting = false;
+				lastDraw = 0;
+				scheduleNext();
+			}, 180);
+		};
+
+		// Give Android touch-scroll 100% GPU priority during finger drag & momentum scroll
+		window.addEventListener('touchstart', pauseBriefly, { passive: true });
+		window.addEventListener('touchmove', pauseBriefly, { passive: true });
+		window.addEventListener('scroll', pauseBriefly, { passive: true });
+
+		const loop = (now) => {
+			rafId = 0;
+			if (!visible || isInteracting || frozenByWatchdog) return;
+
+			if (lastDraw > 0) {
+				const dt = now - lastDraw;
+				if (dt < minFrameMs) {
+					scheduleNext();
+					return;
+				}
+				// FPS watchdog during initial warm-up on mobile: freeze gracefully if sluggish
+				if (isMobileTier && sampleFrames < 10) {
+					sampleFrames += 1;
+					if (dt > 95) slowFrames += 1;
+					if (sampleFrames >= 10 && slowFrames >= 5) {
+						frozenByWatchdog = true;
+						return;
+					}
+				}
+			}
+
+			lastDraw = now;
+			renderOnce(now);
+			scheduleNext();
 		};
 
 		const ro = new ResizeObserver(() => {
 			resize();
-			if (reducedMotion) draw(performance.now());
+			if (reducedMotion || frozenByWatchdog) renderOnce(performance.now());
 		});
 		ro.observe(canvas);
 
 		const io = new IntersectionObserver(
 			(entries) => {
 				visible = entries[0]?.isIntersecting ?? true;
-				if (visible && !reducedMotion && !rafId) {
-					rafId = requestAnimationFrame(draw);
-				} else if (!visible && rafId) {
+				if (visible) {
+					lastDraw = 0;
+					scheduleNext();
+				} else if (rafId) {
 					cancelAnimationFrame(rafId);
 					rafId = 0;
 				}
@@ -291,11 +364,17 @@
 		);
 		io.observe(canvas);
 
-		resize();
-		if (reducedMotion) {
-			draw(performance.now());
-		} else {
-			rafId = requestAnimationFrame(draw);
-		}
+		document.addEventListener('visibilitychange', () => {
+			if (document.hidden && rafId) {
+				cancelAnimationFrame(rafId);
+				rafId = 0;
+			} else if (!document.hidden && visible) {
+				lastDraw = 0;
+				scheduleNext();
+			}
+		});
+
+		renderOnce(performance.now());
+		scheduleNext();
 	})();
 </script>
