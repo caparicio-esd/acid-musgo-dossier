@@ -7,10 +7,20 @@ export interface Member {
 	id: 'vocals' | 'drums' | 'bass' | 'keys' | 'electronics' | 'sax';
 	number: string;
 	name: string;
-	handle: string;
-	instagramUrl: string;
+	handle?: string;
+	instagramUrl?: string;
 	role: BiText;
 	stagePosition: BiText;
+	bio?: BiText;
+	isComingSoon?: boolean;
+}
+
+export interface CollaboratorCredit {
+	name: string;
+	handle: string;
+	url: string;
+	note: BiText;
+	featured?: boolean;
 }
 
 export interface MediaItem {
@@ -144,14 +154,14 @@ export const dossier = {
 		toggleClose: { es: 'Ocultar bio extendida', en: 'Hide full bio' },
 		extendedBio: {
 			es: [
-				'Acid Musgo no es solo una banda, es una tripulación de exploradores sonoros. Formado por Elisa Polizzi (voz), Sara González (batería), Kimi Sierra (bajo), Carlos Aparicio (teclas), David Monsalve (electrónica) y Paolo Rizzardini (saxo), este sexteto se embarca en un viaje sin prejuicios a través de las sonoridades del neo-soul, con fuertes toques de acid jazz y envolventes ambientes electrónicos. Lejos de atarse a las reglas de un género concreto, su brújula es el groove: tocan lo que les mueve y lo que disfrutan haciendo. Esa libertad es precisamente la que ha forjado su sello de identidad.',
+				'Acid Musgo no es solo una banda, es una tripulación de exploradores sonoros. Formado por Elisa Polizzi (voz), Sara González (batería), Kimi Sierra (bajo), Carlos Aparicio (teclas) y Paolo Rizzardini (saxo), junto a sus texturas de electrónica en directo, este proyecto se embarca en un viaje sin prejuicios a través de las sonoridades del neo-soul, con fuertes toques de acid jazz y envolventes ambientes electrónicos. Lejos de atarse a las reglas de un género concreto, su brújula es el groove: tocan lo que les mueve y lo que disfrutan haciendo. Esa libertad es precisamente la que ha forjado su sello de identidad.',
 				'Si hubiera que definir su propuesta visual y sonora, sería exactamente a lo que sonaría la banda sonora de una película novel madrileña de cine kinki de bajo presupuesto. Imagina una cinta de culto protagonizada por Hiatus Kaiyote y Yussef Dayes, con un guion escrito por Nubiyan Twist, efectos especiales a cargo de Kokoroko y todo ello bajo la coproducción de Ezra Collective. Ese es el ecosistema natural de Acid Musgo: una mezcla de la crudeza del asfalto con una sofisticación musical de primer nivel.',
-				'Sobre el escenario, la propuesta se transforma en una experiencia inmersiva. Su directo es un espectáculo cargado de matices, donde transitan por temas propios y momentos muy dispares entre sí —desde pasajes electrónicos hipnóticos hasta explosiones de jazz bailable—. Sin embargo, gracias a la alquimia de sus seis integrantes, cada nota, cada silencio y cada ritmo suenan, inconfundiblemente, a Acid Musgo.',
+				'Sobre el escenario, la propuesta se transforma en una experiencia inmersiva. Su directo es un espectáculo cargado de matices, donde transitan por temas propios y momentos muy dispares entre sí —desde pasajes electrónicos hipnóticos hasta explosiones de jazz bailable—. Sin embargo, gracias a la alquimia de la banda, cada nota, cada silencio y cada ritmo suenan, inconfundiblemente, a Acid Musgo.',
 			],
 			en: [
-				'Acid Musgo isn’t just a band—it’s a crew of sonic explorers. Composed of Elisa Polizzi (vocals), Sara González (drums), Kimi Sierra (bass), Carlos Aparicio (keyboards), David Monsalve (electronics), and Paolo Rizzardini (saxophone), this sextet embarks on an open-minded journey through neo-soul, laced with strong acid jazz roots and immersive electronic atmospheres. Far from being bound by the rules of any single genre, their compass is the groove: they play what moves them and what they love to make. That freedom is what forged their signature identity.',
+				'Acid Musgo isn’t just a band—it’s a crew of sonic explorers. Composed of Elisa Polizzi (vocals), Sara González (drums), Kimi Sierra (bass), Carlos Aparicio (keyboards), and Paolo Rizzardini (saxophone), alongside live electronic textures, this crew embarks on an open-minded journey through neo-soul, laced with strong acid jazz roots and immersive electronic atmospheres. Far from being bound by the rules of any single genre, their compass is the groove: they play what moves them and what they love to make. That freedom is what forged their signature identity.',
 				'If you had to picture their visual and sonic world, it would sound exactly like the score to a low-budget, avant-garde Madrid cult film. Imagine a feature starring Hiatus Kaiyote and Yussef Dayes, screenplay by Nubiyan Twist, special effects by Kokoroko, and co-produced by Ezra Collective. That is Acid Musgo’s natural ecosystem: raw street grit meeting top-tier musical sophistication.',
-				'On stage, the project becomes an immersive live experience rich in nuance—moving seamlessly across original compositions and unexpected turns, from hypnotic electronic passages to bursts of danceable contemporary jazz. Through the chemistry of all six musicians, every note, silence, and pulse unmistakably sounds like Acid Musgo.',
+				'On stage, the project becomes an immersive live experience rich in nuance—moving seamlessly across original compositions and unexpected turns, from hypnotic electronic passages to bursts of danceable contemporary jazz. Through the chemistry of the band, every note, silence, and pulse unmistakably sounds like Acid Musgo.',
 			],
 		},
 	},
@@ -159,11 +169,13 @@ export const dossier = {
 	band: {
 		sectionNumber: '02',
 		sectionTitle: { es: 'La tripulación', en: 'The crew' },
-		headline: { es: 'Seis exploradores sonoros sobre el escenario.', en: 'Six sonic explorers on stage.' },
+		headline: { es: 'Exploradores sonoros sobre el escenario.', en: 'Sonic explorers on stage.' },
 		intro: {
-			es: 'Instrumentación orgánica, sección rítmica de alto voltaje y electrónica en tiempo real. Haz clic en cualquier integrante en el rider para ver sus canales.',
-			en: 'Organic instrumentation, a high-voltage rhythm section, and live electronics. Explore each member’s exact stage setup in the interactive rider below.',
+			es: 'Instrumentación orgánica, sección rítmica de alto voltaje y electrónica en tiempo real. Despliega cada ficha o salta al plano para ver sus canales.',
+			en: 'Organic instrumentation, a high-voltage rhythm section, and live electronics. Expand any member bio or jump to the stage plot below.',
 		},
+		bioToggleOpen: { es: '+ Bio', en: '+ Bio' },
+		bioToggleClose: { es: '− Bio', en: '− Bio' },
 		members: [
 			{
 				id: 'vocals',
@@ -173,6 +185,10 @@ export const dossier = {
 				instagramUrl: 'https://www.instagram.com/elisapolizzi/',
 				role: { es: 'Voz principal', en: 'Lead Vocals' },
 				stagePosition: { es: 'Centro frente', en: 'Downstage Center' },
+				bio: {
+					es: 'Voz principal de AcidMusgø. Conduce el relato melódico y la presencia escénica de la banda, moviéndose entre el neo-soul, el fraseo urbano y la improvisación en directo.',
+					en: 'Lead vocalist of AcidMusgø. Anchors the band’s melodic identity and live stage presence, moving fluidly between neo-soul, urban phrasing, and live improvisation.',
+				},
 			},
 			{
 				id: 'drums',
@@ -182,6 +198,10 @@ export const dossier = {
 				instagramUrl: 'https://www.instagram.com/sanzalez/',
 				role: { es: 'Batería', en: 'Drums' },
 				stagePosition: { es: 'Centro fondo', en: 'Upstage Center' },
+				bio: {
+					es: 'Motor rítmico de la tripulación. Construye el pulso en directo entre el afro-groove, las síncopas del acid jazz y la contundencia de la música de club.',
+					en: 'Rhythmic engine of the crew. Drives the live pulse across Afro-groove patterns, acid jazz syncopation, and club-ready dynamics.',
+				},
 			},
 			{
 				id: 'bass',
@@ -191,6 +211,10 @@ export const dossier = {
 				instagramUrl: 'https://www.instagram.com/kimisierra.musica/',
 				role: { es: 'Bajo y coros', en: 'Bass & Backing Vocals' },
 				stagePosition: { es: 'Izquierda frente', en: 'Downstage Left' },
+				bio: {
+					es: 'Columna vertebral del groove y soporte vocal. Enlaza la contundencia de la base rítmica con el tejido armónico y los coros en vivo.',
+					en: 'Backbone of the groove and backing vocals. Bridges the rhythm section with harmonic movement and live vocal textures.',
+				},
 			},
 			{
 				id: 'keys',
@@ -200,33 +224,80 @@ export const dossier = {
 				instagramUrl: 'https://www.instagram.com/carlos_apa_teclas/',
 				role: { es: 'Teclados', en: 'Keyboards' },
 				stagePosition: { es: 'Izquierda fondo', en: 'Upstage Left' },
-			},
-			{
-				id: 'electronics',
-				number: '05',
-				name: 'David Monsalve',
-				handle: '@en_finito',
-				instagramUrl: 'https://www.instagram.com/en_finito/',
-				role: { es: 'Electrónica y secuencias', en: 'Electronics & Sequences' },
-				stagePosition: { es: 'Derecha fondo', en: 'Upstage Right' },
+				bio: {
+					es: 'Arquitecto armónico y sonoro de los teclados. Despliega capas eléctricas, acordes abiertos de neo-soul y texturas que sostienen la atmósfera de cada tema.',
+					en: 'Harmonic and sonic architect on keys. Layers electric keyboards, open neo-soul voicings, and atmospheric textures throughout the set.',
+				},
 			},
 			{
 				id: 'sax',
-				number: '06',
+				number: '05',
 				name: 'Paolo Rizzardini',
 				handle: '@paolo.rizz',
 				instagramUrl: 'https://www.instagram.com/paolo.rizz/',
 				role: { es: 'Saxo tenor y coros', en: 'Tenor Sax & Backing Vocals' },
 				stagePosition: { es: 'Derecha frente', en: 'Downstage Right' },
+				bio: {
+					es: 'Saxo tenor y coros. Aporta el filo afro-jazz, los riffs melódicos y la improvisación orgánica que disparan los momentos álgidos del directo.',
+					en: 'Tenor sax and backing vocals. Brings the contemporary Afro-jazz edge, horn hooks, and organic solos that lift the live peaks.',
+				},
+			},
+			{
+				id: 'electronics',
+				number: '06',
+				name: 'Coming soon',
+				role: { es: 'Electrónica y secuencias', en: 'Electronics & Sequences' },
+				stagePosition: { es: 'Derecha fondo', en: 'Upstage Right' },
+				isComingSoon: true,
 			},
 		] as Member[],
 		collaboratorsLabel: {
 			es: 'Colaboraciones y familia en directo',
-			en: 'Live guests & production crew',
+			en: 'Collaborations & live family',
 		},
-		collaboratorsText: {
-			es: 'En escena: The Outsider (@outsiderpandora), Marta Mansilla (@martamansillablanco) y Bruno (@brunostac). Audiovisual y sonido: @beaesepica, @panoramaestudio25 y Fede García Monfort (@fedegarciamonfort).',
-			en: 'On stage: The Outsider (@outsiderpandora), Marta Mansilla (@martamansillablanco), and Bruno (@brunostac). Live video & sound: @beaesepica, @panoramaestudio25, and Fede García Monfort (@fedegarciamonfort).',
+		collaborators: [
+			{
+				name: 'André Édipo',
+				handle: '@andre_edipo',
+				url: 'https://www.instagram.com/andre_edipo/',
+				note: {
+					es: 'Agradecimiento en producción electrónica y colaboración en directo (guitarra y electrónica)',
+					en: 'Special thanks in electronic production & live collaboration (guitar & electronics)',
+				},
+				featured: true,
+			},
+			{
+				name: 'David Monsalve',
+				handle: '@en_finito',
+				url: 'https://www.instagram.com/en_finito/',
+				note: {
+					es: 'Electrónica y colaboración en directo',
+					en: 'Electronics & live collaboration',
+				},
+				featured: true,
+			},
+			{
+				name: 'The Outsider',
+				handle: '@outsiderpandora',
+				url: 'https://www.instagram.com/outsiderpandora/',
+				note: { es: 'Colaboración vocal / rap en directo', en: 'Live vocals / rap feature' },
+			},
+			{
+				name: 'Marta Mansilla',
+				handle: '@martamansillablanco',
+				url: 'https://www.instagram.com/martamansillablanco/',
+				note: { es: 'Colaboración en directo', en: 'Live guest' },
+			},
+			{
+				name: 'Bruno',
+				handle: '@brunostac',
+				url: 'https://www.instagram.com/brunostac/',
+				note: { es: 'Colaboración en directo', en: 'Live guest' },
+			},
+		] as CollaboratorCredit[],
+		productionCrewNote: {
+			es: 'Equipo audiovisual y sonido: @beaesepica (vídeo), @panoramaestudio25 (sonido live) y Fede García Monfort (@fedegarciamonfort, sonido directo).',
+			en: 'Audio & visual crew: @beaesepica (video), @panoramaestudio25 (live audio), and Fede García Monfort (@fedegarciamonfort, FOH sound).',
 		},
 	},
 
@@ -467,7 +538,7 @@ export const dossier = {
 			},
 			{
 				id: 'electronics',
-				musician: 'David Monsalve',
+				musician: 'Coming soon',
 				label: { es: 'Electrónica', en: 'Electronics' },
 				svgLabel: { es: 'ELECTRÓNICA', en: 'ELECTRONICS' },
 				zone: { es: 'Derecha fondo', en: 'Upstage Right' },

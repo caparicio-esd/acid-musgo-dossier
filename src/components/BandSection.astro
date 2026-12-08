@@ -25,7 +25,7 @@ const { band } = dossier;
 			<div class="crew-grid">
 				{
 					band.members.map((member) => (
-						<article class="crew-cell">
+						<article class={`crew-cell ${member.isComingSoon ? 'is-coming-soon' : ''}`}>
 							<div>
 								<div class="crew-top">
 									<span class="crew-num">{member.number}</span>
@@ -37,17 +37,37 @@ const { band } = dossier;
 								<p class="crew-role">
 									<Bi text={member.role} />
 								</p>
+
+								{member.bio && (
+									<details class="crew-bio">
+										<summary class="crew-bio-toggle">
+											<span class="label-open">
+												<Bi text={band.bioToggleOpen} />
+											</span>
+											<span class="label-close">
+												<Bi text={band.bioToggleClose} />
+											</span>
+										</summary>
+										<p class="crew-bio-text">
+											<Bi text={member.bio} />
+										</p>
+									</details>
+								)}
 							</div>
 
 							<div class="crew-bottom">
-								<a
-									class="crew-handle"
-									href={member.instagramUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{member.handle} ↗
-								</a>
+								{member.instagramUrl && member.handle ? (
+									<a
+										class="crew-handle"
+										href={member.instagramUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{member.handle} ↗
+									</a>
+								) : (
+									<span class="meta-label" style="margin: 0;">COMING SOON</span>
+								)}
 								<button
 									type="button"
 									class="crew-jump no-print"
@@ -65,8 +85,32 @@ const { band } = dossier;
 				<span class="meta-label">
 					<Bi text={band.collaboratorsLabel} />
 				</span>
-				<p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
-					<Bi text={band.collaboratorsText} />
+
+				<ul class="collab-list">
+					{
+						band.collaborators.map((collab) => (
+							<li class="collab-row">
+								<div class="collab-main">
+									<strong class="collab-name">{collab.name}</strong>
+									<span class="collab-note">
+										<Bi text={collab.note} />
+									</span>
+								</div>
+								<a
+									class="collab-handle"
+									href={collab.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									{collab.handle} ↗
+								</a>
+							</li>
+						))
+					}
+				</ul>
+
+				<p class="collab-tech-note">
+					<Bi text={band.productionCrewNote} />
 				</p>
 			</div>
 		</div>
