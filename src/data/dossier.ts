@@ -289,7 +289,7 @@ export const dossier = {
 				note: { es: 'Colaboración en directo', en: 'Live guest' },
 			},
 			{
-				name: 'Bruno',
+				name: 'Bruno Stacchiotti',
 				handle: '@brunostac',
 				url: 'https://www.instagram.com/brunostac/',
 				note: { es: 'Colaboración en directo', en: 'Live guest' },
