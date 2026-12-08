@@ -220,8 +220,8 @@ export const dossier = {
 				id: 'keys',
 				number: '04',
 				name: 'Carlos Aparicio',
-				handle: '@carlos_apa_teclas',
-				instagramUrl: 'https://www.instagram.com/carlos_apa_teclas/',
+				handle: '@apateclas',
+				instagramUrl: 'https://www.instagram.com/apateclas/',
 				role: { es: 'Teclados', en: 'Keyboards' },
 				stagePosition: { es: 'Izquierda fondo', en: 'Upstage Left' },
 				bio: {
