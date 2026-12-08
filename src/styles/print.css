@@ -691,10 +691,44 @@
 		padding-block: 1.5mm !important;
 	}
 
-	#rider .stage-svg {
-		max-height: 114mm !important;
-		width: auto !important;
-		margin-inline: auto !important;
+	#rider .stage-blueprint {
+		padding: 4mm !important;
+	}
+
+	#rider .stage-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+		gap: 3.5mm !important;
+	}
+
+	#rider .stage-card {
+		padding: 3mm 2.5mm 3.5mm !important;
+		gap: 2mm !important;
+	}
+
+	#rider .stage-zone {
+		display: none !important;
+	}
+
+	#rider .stage-badge {
+		font-size: 5.5pt !important;
+		padding: 0.7mm 1.4mm !important;
+	}
+
+	#rider .stage-illus {
+		max-width: 36mm !important;
+	}
+
+	#rider .stage-card .station-title {
+		font-size: 10pt !important;
+	}
+
+	#rider .stage-card .station-sub {
+		font-size: 6.4pt !important;
+	}
+
+	#rider .station-ch-tag {
+		font-size: 6.2pt !important;
+		padding: 0.9mm 2mm !important;
 	}
 
 	#rider .stage-station,

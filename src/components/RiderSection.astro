@@ -99,265 +99,204 @@ const channelsJson = JSON.stringify(rider.channels);
 			</div>
 
 			<div class="rider-split">
-				<!-- PLANO DE ESCENARIO BLUEPRINT -->
+				<!-- PLANO DE ESCENARIO BLUEPRINT RESPONSIVE (3×2 desktop / 2×3 móvil) -->
 				<div class="stage-pane">
 					<div class="stage-axis">
 						<Bi text={rider.stageViewBack} />
 					</div>
 
-					<svg
-						class="stage-svg"
-						viewBox="0 0 680 415"
-						role="img"
-						aria-label="AcidMusgø interactive stage plot"
-					>
-						<defs>
-							<pattern id="stageGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-								<path
-									d="M 20 0 L 0 0 0 20"
-									fill="none"
-									stroke="rgba(242, 240, 234, 0.055)"
-									stroke-width="1"
-								/>
-							</pattern>
-						</defs>
+					<div class="stage-blueprint" role="region" aria-label="AcidMusgø stage plot">
+						<div class="stage-grid">
+							<!-- 1. TECLADOS (UPSTAGE LEFT) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="keys"
+								data-category="harmony"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-power layer-power">230V</span>
+									<span class="stage-badge stage-badge-mon layer-monitors">MON 1</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<rect x="4" y="13" width="106" height="28" fill="#D93D4E" stroke="#F2F0EA" stroke-width="1.3" />
+										<rect x="10" y="25" width="94" height="13" fill="#F2F0EA" />
+										<g fill="#0A100E">
+											<rect x="16" y="25" width="4.5" height="7.5" />
+											<rect x="24" y="25" width="4.5" height="7.5" />
+											<rect x="36" y="25" width="4.5" height="7.5" />
+											<rect x="44" y="25" width="4.5" height="7.5" />
+											<rect x="52" y="25" width="4.5" height="7.5" />
+											<rect x="64" y="25" width="4.5" height="7.5" />
+											<rect x="72" y="25" width="4.5" height="7.5" />
+											<rect x="84" y="25" width="4.5" height="7.5" />
+											<rect x="92" y="25" width="4.5" height="7.5" />
+										</g>
+										<rect x="118" y="11" width="34" height="14" fill="#0D3829" stroke="#F7ADD2" stroke-width="1.2" />
+										<text x="135" y="20.5" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">D.I.</text>
+										<rect x="118" y="29" width="34" height="14" fill="#0D3829" stroke="#F7ADD2" stroke-width="1.2" />
+										<text x="135" y="38.5" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">D.I.</text>
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Fondo izq.', en: 'Upstage L' }} /></span>
+									<span class="station-title">TECLADOS</span>
+									<span class="station-sub">Carlos Aparicio</span>
+									<span class="station-ch-tag">CH 10 · 11</span>
+								</div>
+							</button>
 
-						<!-- Marco técnico de escenario -->
-						<rect
-							x="10"
-							y="10"
-							width="660"
-							height="395"
-							fill="url(#stageGrid)"
-							stroke="rgba(242, 240, 234, 0.24)"
-							stroke-width="1"
-						/>
-						<line
-							x1="340"
-							y1="14"
-							x2="340"
-							y2="401"
-							stroke="rgba(242, 240, 234, 0.09)"
-							stroke-dasharray="3 5"
-						/>
-						<line
-							x1="14"
-							y1="200"
-							x2="666"
-							y2="200"
-							stroke="rgba(242, 240, 234, 0.09)"
-							stroke-dasharray="3 5"
-						/>
+							<!-- 2. BATERÍA (UPSTAGE CENTER) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="drums"
+								data-category="drums"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-mon layer-monitors">DRUM FILL</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<rect x="54" y="6" width="38" height="24" fill="#0D3829" stroke="#F2F0EA" stroke-width="1.3" />
+										<circle cx="66" cy="34" r="11.5" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.3" />
+										<circle cx="48" cy="41" r="11" fill="#0A100E" stroke="#F2F0EA" stroke-width="1.5" />
+										<circle cx="94" cy="39" r="13" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.3" />
+										<circle cx="31" cy="27" r="10.5" fill="rgba(216,255,114,0.14)" stroke="#D8FF72" stroke-width="1.2" />
+										<circle cx="109" cy="19" r="12.5" fill="rgba(216,255,114,0.14)" stroke="#D8FF72" stroke-width="1.2" />
+										<circle cx="45" cy="14" r="9.5" fill="rgba(216,255,114,0.14)" stroke="#D8FF72" stroke-width="1.2" />
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Fondo centro', en: 'Upstage C' }} /></span>
+									<span class="station-title">BATERÍA</span>
+									<span class="station-sub">Sara González</span>
+									<span class="station-ch-tag">CH 01 – 08</span>
+								</div>
+							</button>
 
-						<!-- 1. TECLADOS (UPSTAGE LEFT) -->
-						<g
-							class="stage-station"
-							data-station="keys"
-							data-category="harmony"
-							tabindex="0"
-							role="button"
-							aria-label="Carlos Aparicio — Keyboards, channels 10 and 11"
-						>
-							<rect class="station-plate" x="26" y="26" width="196" height="156" />
-							<g class="layer-power" transform="translate(36, 40)">
-								<rect width="34" height="18" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-								<text x="17" y="12.5" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600">230V</text>
-							</g>
-							<g transform="translate(78, 40)">
-								<rect width="92" height="24" fill="#D93D4E" stroke="#F2F0EA" stroke-width="1" />
-								<rect x="6" y="11" width="80" height="10" fill="#F2F0EA" />
-								<g fill="#0A100E">
-									<rect x="11" y="11" width="3.5" height="6" />
-									<rect x="17" y="11" width="3.5" height="6" />
-									<rect x="27" y="11" width="3.5" height="6" />
-									<rect x="33" y="11" width="3.5" height="6" />
-									<rect x="39" y="11" width="3.5" height="6" />
-									<rect x="49" y="11" width="3.5" height="6" />
-									<rect x="55" y="11" width="3.5" height="6" />
-									<rect x="65" y="11" width="3.5" height="6" />
-									<rect x="71" y="11" width="3.5" height="6" />
-									<rect x="77" y="11" width="3.5" height="6" />
-								</g>
-							</g>
-							<g transform="translate(178, 38)">
-								<rect width="32" height="12" fill="#0D3829" stroke="#F7ADD2" stroke-width="1" />
-								<text x="16" y="8.8" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">D.I.</text>
-								<rect y="16" width="32" height="12" fill="#0D3829" stroke="#F7ADD2" stroke-width="1" />
-								<text x="16" y="24.8" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">D.I.</text>
-							</g>
-							<g class="layer-monitors" transform="translate(102, 74)">
-								<polygon points="4,0 40,0 44,16 0,16" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="22" y="11" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7.5">MON 1</text>
-							</g>
-							<text class="station-title" x="124" y="122" text-anchor="middle">TECLADOS</text>
-							<text class="station-sub" x="124" y="138" text-anchor="middle">Carlos Aparicio</text>
-							<rect class="station-ch-pill" x="80" y="150" width="88" height="20" />
-							<text class="station-ch-text" x="124" y="163.5" text-anchor="middle">CH 10 · 11</text>
-						</g>
+							<!-- 3. ELECTRÓNICA (UPSTAGE RIGHT) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="electronics"
+								data-category="harmony"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-power layer-power">230V</span>
+									<span class="stage-badge stage-badge-mon layer-monitors">MON 3</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<rect x="20" y="9" width="58" height="36" fill="#0A100E" stroke="#F2F0EA" stroke-width="1.3" />
+										<rect x="25" y="14" width="48" height="22" fill="#0D3829" />
+										<line x1="16" y1="45" x2="82" y2="45" stroke="#F7ADD2" stroke-width="1.4" />
+										<rect x="92" y="9" width="44" height="36" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.3" />
+										<rect x="98" y="15" width="6.5" height="6.5" fill="#F7ADD2" />
+										<rect x="107" y="15" width="6.5" height="6.5" fill="#D8FF72" />
+										<rect x="116" y="15" width="6.5" height="6.5" fill="#F2F0EA" />
+										<rect x="125" y="15" width="6.5" height="6.5" fill="#F7ADD2" />
+										<rect x="98" y="24" width="6.5" height="6.5" fill="#D8FF72" />
+										<rect x="107" y="24" width="6.5" height="6.5" fill="#F7ADD2" />
+										<rect x="116" y="24" width="6.5" height="6.5" fill="#F7ADD2" />
+										<rect x="125" y="24" width="6.5" height="6.5" fill="#D8FF72" />
+										<rect x="98" y="34" width="33.5" height="5" fill="rgba(242,240,234,0.38)" />
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Fondo der.', en: 'Upstage R' }} /></span>
+									<span class="station-title">ELECTRÓNICA</span>
+									<span class="station-sub">Coming soon</span>
+									<span class="station-ch-tag">CH 13 · 14</span>
+								</div>
+							</button>
 
-						<!-- 2. BATERÍA (UPSTAGE CENTER) -->
-						<g
-							class="stage-station"
-							data-station="drums"
-							data-category="drums"
-							tabindex="0"
-							role="button"
-							aria-label="Sara González — Drums, channels 1 to 8"
-						>
-							<rect class="station-plate" x="242" y="26" width="196" height="156" />
-							<g transform="translate(274, 36)">
-								<rect x="30" y="10" width="34" height="24" fill="#0D3829" stroke="#F2F0EA" stroke-width="1.2" />
-								<circle cx="40" cy="36" r="11" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.2" />
-								<circle cx="24" cy="48" r="12" fill="#0A100E" stroke="#F2F0EA" stroke-width="1.4" />
-								<circle cx="67" cy="45" r="13" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.2" />
-								<circle cx="10" cy="32" r="10" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-								<circle cx="77" cy="24" r="12" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-								<circle cx="22" cy="18" r="9.5" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-							</g>
-							<g class="layer-monitors" transform="translate(385, 46)">
-								<rect width="34" height="44" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="17" y="20" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7">DRUM</text>
-								<text x="17" y="30" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7">FILL</text>
-							</g>
-							<text class="station-title" x="340" y="122" text-anchor="middle">BATERÍA</text>
-							<text class="station-sub" x="340" y="138" text-anchor="middle">Sara González</text>
-							<rect class="station-ch-pill" x="292" y="150" width="96" height="20" />
-							<text class="station-ch-text" x="340" y="163.5" text-anchor="middle">CH 01 – 08</text>
-						</g>
+							<!-- 4. BAJO + COROS (DOWNSTAGE LEFT) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="bass"
+								data-category="rhythm"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-power layer-power">230V</span>
+									<span class="stage-badge stage-badge-mon layer-monitors">MON 4</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<rect x="18" y="12" width="76" height="30" fill="#0D3829" stroke="#F2F0EA" stroke-width="1.3" />
+										<text x="56" y="30" text-anchor="middle" fill="#F2F0EA" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">BASS AMP</text>
+										<circle cx="122" cy="27" r="14" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.3" />
+										<text x="122" y="30.5" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">MIC</text>
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Frente izq.', en: 'Downstage L' }} /></span>
+									<span class="station-title">BAJO + COROS</span>
+									<span class="station-sub">Kimi Sierra</span>
+									<span class="station-ch-tag">CH 09 · 15</span>
+								</div>
+							</button>
 
-						<!-- 3. ELECTRÓNICA (UPSTAGE RIGHT) -->
-						<g
-							class="stage-station"
-							data-station="electronics"
-							data-category="harmony"
-							tabindex="0"
-							role="button"
-							aria-label="Electronics (Coming soon), channels 13 and 14"
-						>
-							<rect class="station-plate" x="458" y="26" width="196" height="156" />
-							<g transform="translate(476, 38)">
-								<rect width="46" height="28" fill="#0A100E" stroke="#F2F0EA" stroke-width="1.1" />
-								<rect x="4" y="4" width="38" height="17" fill="#0D3829" />
-								<line x1="2" y1="25.5" x2="44" y2="25.5" stroke="#F7ADD2" stroke-width="1.1" />
-							</g>
-							<g transform="translate(532, 38)">
-								<rect width="36" height="28" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.1" />
-								<rect x="5" y="5" width="5" height="5" fill="#F7ADD2" />
-								<rect x="12" y="5" width="5" height="5" fill="#D8FF72" />
-								<rect x="19" y="5" width="5" height="5" fill="#F2F0EA" />
-								<rect x="26" y="5" width="5" height="5" fill="#F7ADD2" />
-								<rect x="5" y="12" width="5" height="5" fill="#D8FF72" />
-								<rect x="12" y="12" width="5" height="5" fill="#F7ADD2" />
-								<rect x="19" y="12" width="5" height="5" fill="#F7ADD2" />
-								<rect x="26" y="12" width="5" height="5" fill="#D8FF72" />
-								<rect x="5" y="19" width="26" height="4" fill="rgba(242,240,234,0.35)" />
-							</g>
-							<g class="layer-power" transform="translate(604, 42)">
-								<rect width="34" height="18" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-								<text x="17" y="12.5" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600">230V</text>
-							</g>
-							<g class="layer-monitors" transform="translate(534, 76)">
-								<polygon points="4,0 40,0 44,16 0,16" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="22" y="11" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7.5">MON 3</text>
-							</g>
-							<text class="station-title" x="556" y="122" text-anchor="middle">ELECTRÓNICA</text>
-							<text class="station-sub" x="556" y="138" text-anchor="middle">Coming soon</text>
-							<rect class="station-ch-pill" x="512" y="150" width="88" height="20" />
-							<text class="station-ch-text" x="556" y="163.5" text-anchor="middle">CH 13 · 14</text>
-						</g>
+							<!-- 5. VOZ PRINCIPAL (DOWNSTAGE CENTER) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="vocals"
+								data-category="vocals"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-mon layer-monitors">MON 5</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<circle cx="78" cy="27" r="23" stroke="rgba(247,173,210,0.3)" stroke-width="1.2" stroke-dasharray="3 3" />
+										<circle cx="78" cy="27" r="14.5" fill="rgba(247,173,210,0.16)" stroke="#F7ADD2" stroke-width="1.5" />
+										<rect x="74" y="18" width="8" height="12.5" rx="4" fill="#F7ADD2" />
+										<line x1="78" y1="30.5" x2="78" y2="36.5" stroke="#F7ADD2" stroke-width="1.8" />
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Frente centro', en: 'Downstage C' }} /></span>
+									<span class="station-title">VOZ PRINCIPAL</span>
+									<span class="station-sub">Elisa Polizzi</span>
+									<span class="station-ch-tag">CH 17</span>
+								</div>
+							</button>
 
-						<!-- 4. BAJO + COROS (DOWNSTAGE LEFT) -->
-						<g
-							class="stage-station"
-							data-station="bass"
-							data-category="rhythm"
-							tabindex="0"
-							role="button"
-							aria-label="Kimi Sierra — Bass and backing vocals, channels 9 and 15"
-						>
-							<rect class="station-plate" x="26" y="218" width="196" height="168" />
-							<g class="layer-power" transform="translate(38, 232)">
-								<rect width="34" height="18" fill="rgba(216,255,114,0.12)" stroke="#D8FF72" stroke-width="1" />
-								<text x="17" y="12.5" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600">230V</text>
-							</g>
-							<g transform="translate(84, 230)">
-								<rect width="64" height="22" fill="#0D3829" stroke="#F2F0EA" stroke-width="1.1" />
-								<text x="32" y="14.5" text-anchor="middle" fill="#F2F0EA" font-family="IBM Plex Mono, monospace" font-size="8.5" font-weight="600">BASS AMP</text>
-							</g>
-							<g transform="translate(168, 232)">
-								<circle cx="14" cy="11" r="9" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.1" />
-								<text x="14" y="14" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="7">MIC</text>
-							</g>
-							<text class="station-title" x="124" y="294" text-anchor="middle">BAJO + COROS</text>
-							<text class="station-sub" x="124" y="310" text-anchor="middle">Kimi Sierra</text>
-							<rect class="station-ch-pill" x="80" y="322" width="88" height="20" />
-							<text class="station-ch-text" x="124" y="335.5" text-anchor="middle">CH 09 · 15</text>
-							<g class="layer-monitors" transform="translate(46, 355) rotate(12 24 8)">
-								<polygon points="4,0 44,0 48,16 0,16" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="24" y="11" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7.5">MON 4</text>
-							</g>
-						</g>
-
-						<!-- 5. VOZ PRINCIPAL (DOWNSTAGE CENTER) -->
-						<g
-							class="stage-station"
-							data-station="vocals"
-							data-category="vocals"
-							tabindex="0"
-							role="button"
-							aria-label="Elisa Polizzi — Lead vocals, channel 17"
-						>
-							<rect class="station-plate" x="242" y="218" width="196" height="168" />
-							<g transform="translate(340, 254)">
-								<circle r="22" fill="none" stroke="rgba(247,173,210,0.26)" stroke-width="1" stroke-dasharray="3 3" />
-								<circle r="13" fill="rgba(247,173,210,0.14)" stroke="#F7ADD2" stroke-width="1.4" />
-								<rect x="-3.5" y="-7" width="7" height="11" rx="3.5" fill="#F7ADD2" />
-								<line x1="0" y1="4" x2="0" y2="9" stroke="#F7ADD2" stroke-width="1.5" />
-							</g>
-							<text class="station-title" x="340" y="298" text-anchor="middle">VOZ PRINCIPAL</text>
-							<text class="station-sub" x="340" y="314" text-anchor="middle">Elisa Polizzi</text>
-							<rect class="station-ch-pill" x="302" y="326" width="76" height="20" />
-							<text class="station-ch-text" x="340" y="339.5" text-anchor="middle">CH 17</text>
-							<g class="layer-monitors" transform="translate(316, 360)">
-								<polygon points="4,0 44,0 48,16 0,16" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="24" y="11" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7.5">MON 5</text>
-							</g>
-						</g>
-
-						<!-- 6. SAXO TENOR + COROS (DOWNSTAGE RIGHT) -->
-						<g
-							class="stage-station"
-							data-station="sax"
-							data-category="vocals"
-							tabindex="0"
-							role="button"
-							aria-label="Paolo Rizzardini — Tenor sax and backing vocals, channels 12 and 16"
-						>
-							<rect class="station-plate" x="458" y="218" width="196" height="168" />
-							<g transform="translate(490, 234)">
-								<circle cx="14" cy="14" r="9" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.1" />
-								<text x="14" y="17" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="7">MIC</text>
-							</g>
-							<g transform="translate(534, 228)">
-								<path
-									d="M12 4 C18 4 21 8 21 15 L21 31 C21 37 26 40 31 36 C34 33 35 28 38 25"
-									fill="none"
-									stroke="#F7ADD2"
-									stroke-width="3.6"
-									stroke-linecap="round"
-								/>
-								<ellipse cx="40" cy="23" rx="5.5" ry="3.2" transform="rotate(-32 40 23)" fill="#F7ADD2" />
-							</g>
-							<text class="station-title" x="556" y="294" text-anchor="middle">SAXO + COROS</text>
-							<text class="station-sub" x="556" y="310" text-anchor="middle">Paolo Rizzardini</text>
-							<rect class="station-ch-pill" x="512" y="322" width="88" height="20" />
-							<text class="station-ch-text" x="556" y="335.5" text-anchor="middle">CH 12 · 16</text>
-							<g class="layer-monitors" transform="translate(584, 355) rotate(-12 24 8)">
-								<polygon points="4,0 44,0 48,16 0,16" fill="#0A100E" stroke="#D8FF72" stroke-width="1" />
-								<text x="24" y="11" text-anchor="middle" fill="#D8FF72" font-family="IBM Plex Mono, monospace" font-size="7.5">MON 6</text>
-							</g>
-						</g>
-					</svg>
+							<!-- 6. SAXO TENOR + COROS (DOWNSTAGE RIGHT) -->
+							<button
+								type="button"
+								class="stage-station stage-card"
+								data-station="sax"
+								data-category="vocals"
+							>
+								<div class="stage-card-badges">
+									<span class="stage-badge stage-badge-mon layer-monitors">MON 6</span>
+								</div>
+								<div class="stage-illus" aria-hidden="true">
+									<svg viewBox="0 0 156 54" fill="none">
+										<circle cx="48" cy="27" r="13" fill="#0A100E" stroke="#F7ADD2" stroke-width="1.3" />
+										<text x="48" y="30.5" text-anchor="middle" fill="#F7ADD2" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">MIC</text>
+										<path
+											d="M84 9 C92 9 96 14 96 22 L96 37 C96 44 103 47 109 42 C113 38 115 32 119 28"
+											stroke="#F7ADD2"
+											stroke-width="4.4"
+											stroke-linecap="round"
+										/>
+										<ellipse cx="122" cy="25" rx="7" ry="4" transform="rotate(-32 122 25)" fill="#F7ADD2" />
+									</svg>
+								</div>
+								<div class="stage-card-info">
+									<span class="stage-zone"><Bi text={{ es: 'Frente der.', en: 'Downstage R' }} /></span>
+									<span class="station-title">SAXO + COROS</span>
+									<span class="station-sub">Paolo Rizzardini</span>
+									<span class="station-ch-tag">CH 12 · 16</span>
+								</div>
+							</button>
+						</div>
+					</div>
 
 					<div class="stage-axis">
 						<Bi text={rider.stageViewFront} />
@@ -456,6 +395,7 @@ const channelsJson = JSON.stringify(rider.channels);
 				const dimmed = !(matchStation && matchCat);
 				el.classList.toggle('is-active', active);
 				el.classList.toggle('is-dimmed', dimmed);
+				el.setAttribute('aria-pressed', String(active));
 			});
 
 			patchEls.forEach((el) => {
@@ -527,12 +467,6 @@ const channelsJson = JSON.stringify(rider.channels);
 		stationEls.forEach((el) => {
 			const sid = el.getAttribute('data-station');
 			el.addEventListener('click', () => selectStation(sid));
-			el.addEventListener('keydown', (e) => {
-				if (e.key === 'Enter' || e.key === ' ') {
-					e.preventDefault();
-					selectStation(sid);
-				}
-			});
 		});
 
 		patchEls.forEach((el) => {
