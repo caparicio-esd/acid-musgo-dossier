@@ -1,0 +1,84 @@
+---
+import { dossier } from '../data/dossier';
+
+const { contact, hero } = dossier;
+---
+
+<section id="contacto" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{contact.sectionNumber} / {contact.sectionTitle}</span>
+			<h2 class="section-title">{contact.headline}</h2>
+			<p class="section-intro">{contact.intro}</p>
+		</div>
+
+		<div class="contact-grid">
+			<div class="card">
+				<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+					<h3 style="font-size: 1rem; margin: 0;">Booking y contratación</h3>
+					<span class="badge-pending">Datos por completar</span>
+				</div>
+
+				<dl style="display: grid; gap: 0.85rem; margin: 0;">
+					<div>
+						<dt class="spec-label">Contacto</dt>
+						<dd style="margin: 0; font-weight: 500;">{contact.booking.person}</dd>
+					</div>
+					<div>
+						<dt class="spec-label">Email</dt>
+						<dd style="margin: 0; font-weight: 500;">{contact.booking.email}</dd>
+					</div>
+					<div>
+						<dt class="spec-label">Teléfono / WhatsApp</dt>
+						<dd style="margin: 0; font-weight: 500;">{contact.booking.phone}</dd>
+					</div>
+					<div>
+						<dt class="spec-label">Base</dt>
+						<dd style="margin: 0; color: var(--text-secondary);">{contact.booking.location}</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="card">
+				<h3 style="font-size: 1rem; margin-bottom: 1rem;">Redes, escucha y prensa</h3>
+				<ul class="social-list">
+					{
+						contact.socials.map((social) => (
+							<li>
+								{social.url ? (
+									<a
+										class="social-item"
+										href={social.url}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										<span>
+											<strong>{social.label}</strong>
+											<span class="meta-line" style="display: block;">{social.handle}</span>
+										</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								) : (
+									<div class="social-item">
+										<span>
+											<strong>{social.label}</strong>
+											<span class="meta-line" style="display: block;">{social.handle}</span>
+										</span>
+										<span class="badge-pending">Pendiente</span>
+									</div>
+								)}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>
+
+<footer class="site-footer">
+	<div class="container footer-inner">
+		<span>{hero.name} · {hero.location}</span>
+		<span>{contact.closingTagline}</span>
+	</div>
+</footer>

@@ -1,0 +1,46 @@
+---
+import { dossier } from '../data/dossier';
+
+const { rider } = dossier;
+---
+
+<section id="rider" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{rider.sectionNumber} / {rider.sectionTitle}</span>
+			<h2 class="section-title">Necesidades técnicas</h2>
+			<p class="section-intro">{rider.intro}</p>
+		</div>
+
+		<div class="grid-3" style="margin-bottom: 1.5rem;">
+			{
+				rider.columns.map((column) => (
+					<article class="card">
+						<h3 style="font-size: 1rem; margin-bottom: 0.9rem;">{column.title}</h3>
+						<ul class="clean-list">
+							{column.items.map((item) => <li>{item.text}</li>)}
+						</ul>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="placeholder-box" style="margin-bottom: 1.25rem; min-height: 190px;">
+			<span class="badge-pending">Esquema pendiente</span>
+			<strong>{rider.stagePlotLabel}</strong>
+			<span>{rider.stagePlotHint}</span>
+		</div>
+
+		<div>
+			{
+				rider.fullRiderUrl ? (
+					<a class="btn" href={rider.fullRiderUrl} target="_blank" rel="noopener noreferrer">
+						{rider.fullRiderLabel} ↗
+					</a>
+				) : (
+					<span class="badge-pending">{rider.fullRiderLabel}</span>
+				)
+			}
+		</div>
+	</div>
+</section>

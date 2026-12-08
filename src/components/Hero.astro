@@ -1,0 +1,38 @@
+---
+import { dossier } from '../data/dossier';
+
+const { hero, meta } = dossier;
+---
+
+<section id="inicio" class="hero">
+	<div class="container hero-grid">
+		<div>
+			<div class="hero-meta">
+				<span>{meta.documentLabel}</span>
+				<span>·</span>
+				<span>{hero.location}</span>
+				<span>·</span>
+				<span>{meta.year}</span>
+			</div>
+
+			<h1 class="hero-title">{hero.name}</h1>
+
+			<ul class="tag-list" aria-label="Estilos musicales" style="margin-bottom: 1.4rem;">
+				{hero.genres.map((genre) => <li class="tag">{genre}</li>)}
+			</ul>
+
+			<p class="hero-pitch">{hero.pitch}</p>
+
+			<div class="button-row no-print">
+				<a class="btn btn-primary" href="#directo">Ver directo y música</a>
+				<a class="btn" href="#contacto">Contratación y contacto</a>
+			</div>
+		</div>
+
+		<div class="placeholder-box hero-visual" role="img" aria-label={hero.heroImageLabel}>
+			<span class="badge-pending">Imagen pendiente</span>
+			<strong>{hero.heroImageLabel}</strong>
+			<span>{hero.heroImageHint}</span>
+		</div>
+	</div>
+</section>

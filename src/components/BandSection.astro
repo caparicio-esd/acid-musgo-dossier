@@ -1,0 +1,40 @@
+---
+import { dossier } from '../data/dossier';
+
+const { band } = dossier;
+---
+
+<section id="banda" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{band.sectionNumber} / {band.sectionTitle}</span>
+			<h2 class="section-title">Formación en escena</h2>
+			<p class="section-intro">{band.intro}</p>
+		</div>
+
+		<div class="placeholder-box" style="margin-bottom: 1.5rem; min-height: 220px;">
+			<span class="badge-pending">Imagen pendiente</span>
+			<strong>{band.groupPhotoLabel}</strong>
+			<span>{band.groupPhotoHint}</span>
+		</div>
+
+		<div class="grid-3" style="margin-bottom: 1.25rem;">
+			{
+				band.members.map((member) => (
+					<article class="card" style="padding: 1.15rem 1.25rem;">
+						<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.35rem;">
+							<h3 style="font-size: 1.05rem; margin: 0;">{member.name}</h3>
+							{member.isPlaceholder && <span class="badge-pending">Confirmar</span>}
+						</div>
+						<p style="margin-bottom: 0.35rem; color: var(--text-secondary); font-size: 0.92rem;">
+							{member.role}
+						</p>
+						{member.handle && <span class="meta-line">{member.handle}</span>}
+					</article>
+				))
+			}
+		</div>
+
+		<p class="meta-line" style="margin: 0;">{band.collaboratorsNote}</p>
+	</div>
+</section>

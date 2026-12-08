@@ -1,0 +1,58 @@
+---
+import { dossier } from '../data/dossier';
+
+const { live } = dossier;
+---
+
+<section id="trayectoria" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{live.sectionNumber} / {live.sectionTitle}</span>
+			<h2 class="section-title">Hitos y formato de show</h2>
+			<p class="section-intro">{live.intro}</p>
+		</div>
+
+		<div class="milestone-list" style="margin-bottom: 2rem;">
+			{
+				live.milestones.map((item) => (
+					<article class="milestone-item">
+						<span class="milestone-date">{item.date}</span>
+						<div>
+							<h3 style="font-size: 1.05rem; margin-bottom: 0.2rem;">
+								{item.title} <span style="font-weight: 400; color: var(--text-muted);">— {item.venue}</span>
+							</h3>
+							<p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">{item.note}</p>
+						</div>
+						{item.highlight && (
+							<div>
+								<span class="badge-highlight">{item.highlight}</span>
+							</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+
+		<div class="spec-grid" style="margin-bottom: 2rem;">
+			{
+				live.showSpecs.map((spec) => (
+					<div class="spec-card">
+						<span class="spec-label">{spec.label}</span>
+						<div class="spec-value">{spec.value}</div>
+					</div>
+				))
+			}
+		</div>
+
+		<div class="grid-3">
+			{
+				live.gallerySlots.map((slot) => (
+					<div class="placeholder-box" style="aspect-ratio: 4 / 3;">
+						<span class="badge-pending">Galería</span>
+						<strong>{slot}</strong>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

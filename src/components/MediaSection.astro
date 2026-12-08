@@ -1,0 +1,67 @@
+---
+import { dossier } from '../data/dossier';
+
+const { media } = dossier;
+---
+
+<section id="directo" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{media.sectionNumber} / {media.sectionTitle}</span>
+			<h2 class="section-title">Escucha y vídeo en vivo</h2>
+			<p class="section-intro">{media.intro}</p>
+		</div>
+
+		<div class="grid-2" style="margin-bottom: 1.25rem;">
+			{
+				media.items.map((item) => (
+					<article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+						<div>
+							<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+								<span class="section-kicker">{item.type}</span>
+								{item.isPlaceholder && <span class="badge-pending">Link pendiente</span>}
+							</div>
+
+							{item.youtubeId ? (
+								<div class="video-frame">
+									<iframe
+										src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}`}
+										title={`${item.title} — ${dossier.hero.name}`}
+										loading="lazy"
+										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+										allowfullscreen
+									/>
+								</div>
+							) : (
+								<div class="placeholder-box" style="aspect-ratio: 16 / 9; margin-bottom: 1rem;">
+									<span class="badge-pending">Vídeo / captura pendiente</span>
+									<strong>{item.title}</strong>
+									<span>Pegar ID de YouTube en src/data/dossier.ts para mostrar el reproductor.</span>
+								</div>
+							)}
+
+							<h3 style="font-size: 1.2rem; margin-bottom: 0.25rem;">{item.title}</h3>
+							<p style="color: var(--text-secondary); margin-bottom: 0.5rem;">{item.subtitle}</p>
+							<p class="meta-line" style="margin-bottom: 0.5rem;">{item.venue}</p>
+							<p class="meta-line" style="margin: 0;">{item.credits.join(' · ')}</p>
+						</div>
+
+						<div>
+							{item.url ? (
+								<a class="btn btn-sm" href={item.url} target="_blank" rel="noopener noreferrer">
+									{item.ctaLabel} ↗
+								</a>
+							) : (
+								<span class="badge-pending">{item.ctaLabel}</span>
+							)}
+						</div>
+					</article>
+				))
+			}
+		</div>
+
+		<div class="card" style="background: var(--surface-alt);">
+			<p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">{media.upcomingNote}</p>
+		</div>
+	</div>
+</section>

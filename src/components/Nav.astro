@@ -1,0 +1,32 @@
+---
+import { dossier } from '../data/dossier';
+
+const navItems = [
+	{ href: '#propuesta', label: 'Propuesta' },
+	{ href: '#banda', label: 'Banda' },
+	{ href: '#directo', label: 'Directo' },
+	{ href: '#trayectoria', label: 'Trayectoria' },
+	{ href: '#rider', label: 'Rider' },
+	{ href: '#contacto', label: 'Contratación' },
+];
+---
+
+<header class="site-nav">
+	<div class="container site-nav-inner">
+		<a class="brand-mark" href="#inicio">{dossier.hero.name}</a>
+		<nav aria-label="Secciones del dossier">
+			<ul class="nav-links">
+				{
+					navItems.map((item) => (
+						<li>
+							<a href={item.href}>{item.label}</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<button type="button" class="btn btn-sm no-print" onclick="window.print()">
+			Imprimir / PDF
+		</button>
+	</div>
+</header>

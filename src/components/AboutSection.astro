@@ -1,0 +1,41 @@
+---
+import { dossier } from '../data/dossier';
+
+const { about } = dossier;
+---
+
+<section id="propuesta" class="section">
+	<div class="container">
+		<div class="section-header">
+			<span class="section-kicker">{about.sectionNumber} / {about.sectionTitle}</span>
+			<h2 class="section-title">{about.headline}</h2>
+		</div>
+
+		<div class="two-col">
+			<div class="card">
+				<h3 style="font-size: 1rem; margin-bottom: 1rem;">Bio corta (prensa y salas)</h3>
+				{about.paragraphs.map((paragraph) => <p style="color: var(--text-secondary);">{paragraph}</p>)}
+			</div>
+
+			<div style="display: grid; gap: 1.25rem;">
+				<div class="card">
+					<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
+						<h3 style="font-size: 0.95rem; margin: 0;">{about.referencesLabel}</h3>
+						<span class="badge-pending">Revisar</span>
+					</div>
+					<ul class="tag-list" style="margin-bottom: 0.85rem;">
+						{about.references.map((ref) => <li class="tag">{ref}</li>)}
+					</ul>
+					<p class="meta-line" style="margin: 0;">{about.referencesNote}</p>
+				</div>
+
+				<div class="card">
+					<h3 style="font-size: 0.95rem; margin-bottom: 0.9rem;">En el escenario</h3>
+					<ul class="clean-list">
+						{about.liveEnergyPoints.map((point) => <li>{point}</li>)}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
