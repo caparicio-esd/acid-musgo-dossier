@@ -1,84 +1,172 @@
 ---
 import { dossier } from '../data/dossier';
+import AcidLogo from './AcidLogo.astro';
+import Bi from './Bi.astro';
 
 const { contact, hero } = dossier;
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
 ---
 
-<section id="contacto" class="section">
-	<div class="container">
-		<div class="section-header">
-			<span class="section-kicker">{contact.sectionNumber} / {contact.sectionTitle}</span>
-			<h2 class="section-title">{contact.headline}</h2>
-			<p class="section-intro">{contact.intro}</p>
+<section id="contacto" class="swiss-band">
+	<div class="swiss-shell">
+		<div class="swiss-rail">
+			<span class="rail-num">{contact.sectionNumber}</span>
+			<span class="rail-label"><Bi text={contact.sectionTitle} /></span>
 		</div>
 
-		<div class="contact-grid">
-			<div class="card">
-				<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
-					<h3 style="font-size: 1rem; margin: 0;">Booking y contratación</h3>
-					<span class="badge-pending">Datos por completar</span>
-				</div>
-
-				<dl style="display: grid; gap: 0.85rem; margin: 0;">
-					<div>
-						<dt class="spec-label">Contacto</dt>
-						<dd style="margin: 0; font-weight: 500;">{contact.booking.person}</dd>
-					</div>
-					<div>
-						<dt class="spec-label">Email</dt>
-						<dd style="margin: 0; font-weight: 500;">{contact.booking.email}</dd>
-					</div>
-					<div>
-						<dt class="spec-label">Teléfono / WhatsApp</dt>
-						<dd style="margin: 0; font-weight: 500;">{contact.booking.phone}</dd>
-					</div>
-					<div>
-						<dt class="spec-label">Base</dt>
-						<dd style="margin: 0; color: var(--text-secondary);">{contact.booking.location}</dd>
-					</div>
-				</dl>
+		<div class="swiss-content">
+			<div class="swiss-head">
+				<h2 class="brutal-h2">
+					<Bi text={contact.headline} />
+				</h2>
+				<p class="swiss-lead">
+					<Bi text={contact.intro} />
+				</p>
 			</div>
 
-			<div class="card">
-				<h3 style="font-size: 1rem; margin-bottom: 1rem;">Redes, escucha y prensa</h3>
-				<ul class="social-list">
-					{
-						contact.socials.map((social) => (
-							<li>
-								{social.url ? (
+			<div class="contact-email-band">
+				<a class="contact-email-huge" href={`mailto:${contact.email}`}>
+					{contact.email}
+				</a>
+				<button
+					type="button"
+					class="btn btn-ink no-print"
+					id="copy-email-btn"
+					data-email={contact.email}
+				>
+					<span class="copy-default"><Bi text={{ es: 'Copiar email', en: 'Copy email' }} /></span>
+					<span class="copy-done" hidden><Bi text={{ es: '¡Copiado!', en: 'Copied!' }} /></span>
+				</button>
+			</div>
+
+			<div class="contact-cols">
+				<div class="contact-col">
+					<span class="meta-label">
+						<Bi text={{ es: 'Teléfonos de contratación', en: 'Direct booking phones' }} />
+					</span>
+					<ul class="dir-list">
+						{
+							contact.phones.map((phone) => (
+								<li>
+									<a class="dir-row" href={phone.href}>
+										<div>
+											<span class="meta-label" style="margin-bottom: 0.1rem;">{phone.name}</span>
+											<strong style="font-family: var(--font-mono); font-size: 1rem;">
+												{phone.display}
+											</strong>
+										</div>
+										<span class="meta-label">TEL / WA ↗</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class="contact-col">
+					<span class="meta-label">
+						<Bi text={{ es: 'Redes y carpeta de prensa', en: 'Socials & press folder' }} />
+					</span>
+					<ul class="dir-list">
+						{
+							contact.links.map((link) => (
+								<li>
 									<a
-										class="social-item"
-										href={social.url}
+										class="dir-row"
+										href={link.url}
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										<span>
-											<strong>{social.label}</strong>
-											<span class="meta-line" style="display: block;">{social.handle}</span>
-										</span>
-										<span aria-hidden="true">↗</span>
+										<div>
+											<strong style="display: block; font-size: 0.96rem;">
+												{typeof link.label === 'string' ? link.label : <Bi text={link.label} />}
+											</strong>
+											<span class="meta-label">{link.detail}</span>
+										</div>
+										<span aria-hidden="true" style="font-family: var(--font-mono);">↗</span>
 									</a>
-								) : (
-									<div class="social-item">
-										<span>
-											<strong>{social.label}</strong>
-											<span class="meta-line" style="display: block;">{social.handle}</span>
-										</span>
-										<span class="badge-pending">Pendiente</span>
-									</div>
-								)}
-							</li>
-						))
-					}
-				</ul>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+
+			<div class="download-bar no-print">
+				<span class="meta-label">
+					<Bi text={contact.downloadsTitle} />
+				</span>
+				<div class="download-links">
+					<a class="btn btn-outline-ink btn-xs" href={`${base}docs/rider-tecnico-acid-musgo.pdf`} download>
+						Rider PDF ↓
+					</a>
+					<a class="btn btn-outline-ink btn-xs" href={`${base}images/acid-musgo-promo.jpg`} download>
+						<Bi text={{ es: 'Foto promo', en: 'Promo photo' }} /> ↓
+					</a>
+					<a class="btn btn-outline-ink btn-xs" href={`${base}logos/full.svg`} download>
+						Logo Full SVG ↓
+					</a>
+					<a class="btn btn-outline-ink btn-xs" href={`${base}logos/stencil.svg`} download>
+						Logo Stencil SVG ↓
+					</a>
+				</div>
 			</div>
 		</div>
 	</div>
 </section>
 
 <footer class="site-footer">
-	<div class="container footer-inner">
-		<span>{hero.name} · {hero.location}</span>
-		<span>{contact.closingTagline}</span>
+	<div class="footer-inner">
+		<div class="footer-brand-block">
+			<div class="footer-logo-big">
+				<AcidLogo variant="stencil" label="AcidMusgø" />
+			</div>
+			<div>
+				<p class="footer-slogan">{hero.slogan}.</p>
+				<p class="footer-meta">
+					ACIDMUSGØ · MADRID ·{' '}
+					<a
+						href="https://www.instagram.com/acid_musgo/"
+						target="_blank"
+						rel="noopener noreferrer"
+						style="text-decoration: underline;"
+					>
+						@ACID_MUSGO
+					</a>{' '}
+					· {contact.email}
+				</p>
+			</div>
+		</div>
+
+		<a class="btn btn-pink-solid btn-xs no-print" href="#inicio">
+			<Bi text={{ es: 'Arriba', en: 'Top' }} /> ↑
+		</a>
 	</div>
 </footer>
+
+<script is:inline>
+	(() => {
+		const btn = document.getElementById('copy-email-btn');
+		if (!btn) return;
+		btn.addEventListener('click', async () => {
+			const email = btn.getAttribute('data-email') || '';
+			try {
+				await navigator.clipboard.writeText(email);
+				const def = btn.querySelector('.copy-default');
+				const done = btn.querySelector('.copy-done');
+				if (def && done) {
+					def.setAttribute('hidden', '');
+					done.removeAttribute('hidden');
+					setTimeout(() => {
+						done.setAttribute('hidden', '');
+						def.removeAttribute('hidden');
+					}, 1800);
+				}
+			} catch {
+				// noop
+			}
+		});
+	})();
+</script>

@@ -1,32 +1,73 @@
 ---
 import { dossier } from '../data/dossier';
-
-const navItems = [
-	{ href: '#propuesta', label: 'Propuesta' },
-	{ href: '#banda', label: 'Banda' },
-	{ href: '#directo', label: 'Directo' },
-	{ href: '#trayectoria', label: 'Trayectoria' },
-	{ href: '#rider', label: 'Rider' },
-	{ href: '#contacto', label: 'Contratación' },
-];
+import AcidLogo from './AcidLogo.astro';
+import Bi from './Bi.astro';
 ---
 
 <header class="site-nav">
-	<div class="container site-nav-inner">
-		<a class="brand-mark" href="#inicio">{dossier.hero.name}</a>
-		<nav aria-label="Secciones del dossier">
+	<div class="site-nav-inner">
+		<a class="brand-link" href="#inicio" aria-label={dossier.hero.name}>
+			<AcidLogo variant="stencil" />
+			<span class="brand-word">ACIDMUSGØ</span>
+		</a>
+
+		<nav aria-label="Dossier navigation">
 			<ul class="nav-links">
 				{
-					navItems.map((item) => (
+					dossier.nav.map((item) => (
 						<li>
-							<a href={item.href}>{item.label}</a>
+							<a href={item.href}>
+								<Bi text={item.label} />
+							</a>
 						</li>
 					))
 				}
 			</ul>
 		</nav>
-		<button type="button" class="btn btn-sm no-print" onclick="window.print()">
-			Imprimir / PDF
-		</button>
+
+		<div class="nav-actions no-print">
+			<div class="lang-switch" role="group" aria-label="Idioma / Language">
+				<button type="button" class="lang-btn" data-set-lang="es" aria-pressed="true">ES</button>
+				<button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+			</div>
+			<button type="button" class="nav-pdf-btn" onclick="window.print()" title="Imprimir / PDF">
+				PDF
+			</button>
+		</div>
+	</div>
+	<div class="scroll-progress-track no-print" aria-hidden="true">
+		<div id="scroll-progress-bar" class="scroll-progress-bar"></div>
 	</div>
 </header>
+
+<script is:inline>
+	(() => {
+		const buttons = document.querySelectorAll('[data-set-lang]');
+		const syncButtons = (lang) => {
+			buttons.forEach((btn) => {
+				btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === lang));
+			});
+		};
+
+		const initial = document.documentElement.dataset.lang === 'en' ? 'en' : 'es';
+		syncButtons(initial);
+
+		buttons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const next = btn.getAttribute('data-set-lang') === 'en' ? 'en' : 'es';
+				document.documentElement.dataset.lang = next;
+				document.documentElement.lang = next;
+				syncButtons(next);
+				try {
+					window.localStorage.setItem('acid-musgo-lang', next);
+					const url = new URL(window.location.href);
+					url.searchParams.set('lang', next);
+					window.history.replaceState({}, '', url);
+				} catch {
+					// noop
+				}
+				window.dispatchEvent(new CustomEvent('acid-lang-change', { detail: { lang: next } }));
+			});
+		});
+	})();
+</script>

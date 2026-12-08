@@ -1,0 +1,12 @@
+---
+import type { BiText } from '../data/dossier';
+
+interface Props {
+	text: BiText;
+	class?: string;
+}
+
+const { text, class: className = '' } = Astro.props;
+---
+
+<span class={className}><span class="t-es">{text.es}</span><span class="t-en">{text.en}</span></span>

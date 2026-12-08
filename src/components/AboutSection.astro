@@ -1,41 +1,109 @@
 ---
 import { dossier } from '../data/dossier';
+import Bi from './Bi.astro';
 
-const { about } = dossier;
+const { about, hero } = dossier;
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
 ---
 
-<section id="propuesta" class="section">
-	<div class="container">
-		<div class="section-header">
-			<span class="section-kicker">{about.sectionNumber} / {about.sectionTitle}</span>
-			<h2 class="section-title">{about.headline}</h2>
+<section id="propuesta" class="swiss-band">
+	<div class="swiss-shell">
+		<div class="swiss-rail">
+			<span class="rail-num">{about.sectionNumber}</span>
+			<span class="rail-label"><Bi text={about.sectionTitle} /></span>
 		</div>
 
-		<div class="two-col">
-			<div class="card">
-				<h3 style="font-size: 1rem; margin-bottom: 1rem;">Bio corta (prensa y salas)</h3>
-				{about.paragraphs.map((paragraph) => <p style="color: var(--text-secondary);">{paragraph}</p>)}
+		<div class="swiss-content">
+			<div class="swiss-head">
+				<h2 class="brutal-h2">
+					<Bi text={about.headline} />
+				</h2>
+				<p class="swiss-lead">
+					<Bi text={hero.subline} />
+				</p>
 			</div>
 
-			<div style="display: grid; gap: 1.25rem;">
-				<div class="card">
-					<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;">
-						<h3 style="font-size: 0.95rem; margin: 0;">{about.referencesLabel}</h3>
-						<span class="badge-pending">Revisar</span>
+			<div class="about-grid">
+				<div class="about-main">
+					<div class="bio-header-bar">
+						<span class="meta-label">
+							<Bi text={about.shortLabel} />
+						</span>
+						<button
+							type="button"
+							class="btn btn-outline-ink btn-xs no-print"
+							id="copy-bio-btn"
+							data-bio-es={about.shortBio.es}
+							data-bio-en={about.shortBio.en}
+						>
+							<span class="copy-default"><Bi text={about.copyBtn} /></span>
+							<span class="copy-done" hidden><Bi text={about.copiedBtn} /></span>
+						</button>
 					</div>
-					<ul class="tag-list" style="margin-bottom: 0.85rem;">
-						{about.references.map((ref) => <li class="tag">{ref}</li>)}
-					</ul>
-					<p class="meta-line" style="margin: 0;">{about.referencesNote}</p>
+
+					<p class="bio-short">
+						<Bi text={about.shortBio} />
+					</p>
+
+					<details class="bio-details">
+						<summary class="bio-summary">
+							<span class="label-open">+ <Bi text={about.toggleOpen} /></span>
+							<span class="label-close">− <Bi text={about.toggleClose} /></span>
+						</summary>
+						<div class="bio-extended">
+							<div class="t-es" style="display: grid; gap: 0.9rem;">
+								{about.extendedBio.es.map((p) => <p style="margin: 0;">{p}</p>)}
+							</div>
+							<div class="t-en" style="display: grid; gap: 0.9rem;">
+								{about.extendedBio.en.map((p) => <p style="margin: 0;">{p}</p>)}
+							</div>
+						</div>
+					</details>
 				</div>
 
-				<div class="card">
-					<h3 style="font-size: 0.95rem; margin-bottom: 0.9rem;">En el escenario</h3>
-					<ul class="clean-list">
-						{about.liveEnergyPoints.map((point) => <li>{point}</li>)}
-					</ul>
-				</div>
+				<aside class="about-aside">
+					<figure class="editorial-photo-cell" style="margin: 0;">
+						<img
+							src={`${base}images/acid-musgo-promo.jpg`}
+							alt="AcidMusgø — Madrid sextet portrait"
+							loading="eager"
+							decoding="async"
+						/>
+						<figcaption class="editorial-photo-caption">
+							<span>FIG. 01</span>
+							<span><Bi text={hero.photoCaption} /></span>
+						</figcaption>
+					</figure>
+				</aside>
 			</div>
 		</div>
 	</div>
 </section>
+
+<script is:inline>
+	(() => {
+		const btn = document.getElementById('copy-bio-btn');
+		if (!btn) return;
+		btn.addEventListener('click', async () => {
+			const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'es';
+			const text = btn.getAttribute(lang === 'en' ? 'data-bio-en' : 'data-bio-es') || '';
+			try {
+				await navigator.clipboard.writeText(text);
+				const def = btn.querySelector('.copy-default');
+				const done = btn.querySelector('.copy-done');
+				if (def && done) {
+					def.setAttribute('hidden', '');
+					done.removeAttribute('hidden');
+					setTimeout(() => {
+						done.setAttribute('hidden', '');
+						def.removeAttribute('hidden');
+					}, 1800);
+				}
+			} catch {
+				// noop
+			}
+		});
+	})();
+</script>

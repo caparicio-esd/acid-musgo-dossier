@@ -1,0 +1,37 @@
+---
+import stencilRaw from '../assets/logos/stencil.svg?raw';
+import linedRaw from '../assets/logos/lined.svg?raw';
+import fatlinedRaw from '../assets/logos/fatlined.svg?raw';
+import fullRaw from '../assets/logos/full.svg?raw';
+
+interface Props {
+	variant?: 'stencil' | 'lined' | 'fatlined' | 'full';
+	class?: string;
+	label?: string;
+}
+
+const { variant = 'stencil', class: className = '', label = 'AcidMusgø' } = Astro.props;
+
+const rawMap = {
+	stencil: stencilRaw,
+	lined: linedRaw,
+	fatlined: fatlinedRaw,
+	full: fullRaw,
+};
+
+function prepareSvg(raw: string, keepColors: boolean): string {
+	let svg = raw
+		.replace(/\swidth="[^"]*"/i, '')
+		.replace(/\sheight="[^"]*"/i, '')
+		.replace('<svg ', `<svg role="img" aria-label="${label}" class="acid-logo-svg" `);
+
+	if (!keepColors) {
+		svg = svg.replaceAll('fill="#D9D9D9"', 'fill="currentColor"');
+	}
+	return svg;
+}
+
+const markup = prepareSvg(rawMap[variant], variant === 'full');
+---
+
+<span class={`acid-logo-wrap ${className}`} set:html={markup} />

@@ -1,67 +1,112 @@
 ---
 import { dossier } from '../data/dossier';
+import Bi from './Bi.astro';
 
 const { media } = dossier;
 ---
 
-<section id="directo" class="section">
-	<div class="container">
-		<div class="section-header">
-			<span class="section-kicker">{media.sectionNumber} / {media.sectionTitle}</span>
-			<h2 class="section-title">Escucha y vídeo en vivo</h2>
-			<p class="section-intro">{media.intro}</p>
+<section id="directo" class="swiss-band is-dark">
+	<div class="swiss-shell">
+		<div class="swiss-rail">
+			<span class="rail-num">{media.sectionNumber}</span>
+			<span class="rail-label"><Bi text={media.sectionTitle} /></span>
 		</div>
 
-		<div class="grid-2" style="margin-bottom: 1.25rem;">
-			{
-				media.items.map((item) => (
-					<article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
-						<div>
-							<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
-								<span class="section-kicker">{item.type}</span>
-								{item.isPlaceholder && <span class="badge-pending">Link pendiente</span>}
+		<div class="swiss-content">
+			<div class="swiss-head">
+				<h2 class="brutal-h2">
+					<Bi text={media.headline} />
+				</h2>
+				<p class="swiss-lead">
+					<Bi text={media.intro} />
+				</p>
+			</div>
+
+			<div class="media-grid">
+				{
+					media.items.map((item, idx) => (
+						<article class="media-cell">
+							<div style="display: grid; gap: 1rem;">
+								<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;">
+									<span class="meta-label" style="color: var(--pink);">
+										0{idx + 1} / <Bi text={item.type} />
+									</span>
+									{item.featured && (
+										<span class="meta-label" style="color: var(--lime);">● SINGLE</span>
+									)}
+								</div>
+
+								<div
+									class="video-embed video-facade"
+									data-yt-id={item.youtubeId}
+									data-yt-title={`${item.title} — AcidMusgø`}
+								>
+									<img
+										src={`https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`}
+										alt={`${item.title} — AcidMusgø Live Café La Palma`}
+										loading="lazy"
+										decoding="async"
+									/>
+									<button
+										type="button"
+										class="video-play-btn no-print"
+										aria-label={`Play ${item.title}`}
+									>
+										<span class="video-play-tag">
+											▶ <Bi text={{ es: 'Reproducir', en: 'Play live' }} />
+										</span>
+									</button>
+								</div>
+
+								<div>
+									<h3 class="media-title">{item.title}</h3>
+									<p class="media-sub">
+										<Bi text={item.subtitle} /> — <Bi text={item.venue} />
+									</p>
+									<p class="media-credits">
+										<Bi text={item.credits} />
+									</p>
+								</div>
 							</div>
 
-							{item.youtubeId ? (
-								<div class="video-frame">
-									<iframe
-										src={`https://www.youtube-nocookie.com/embed/${item.youtubeId}`}
-										title={`${item.title} — ${dossier.hero.name}`}
-										loading="lazy"
-										allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-										allowfullscreen
-									/>
-								</div>
-							) : (
-								<div class="placeholder-box" style="aspect-ratio: 16 / 9; margin-bottom: 1rem;">
-									<span class="badge-pending">Vídeo / captura pendiente</span>
-									<strong>{item.title}</strong>
-									<span>Pegar ID de YouTube en src/data/dossier.ts para mostrar el reproductor.</span>
-								</div>
-							)}
-
-							<h3 style="font-size: 1.2rem; margin-bottom: 0.25rem;">{item.title}</h3>
-							<p style="color: var(--text-secondary); margin-bottom: 0.5rem;">{item.subtitle}</p>
-							<p class="meta-line" style="margin-bottom: 0.5rem;">{item.venue}</p>
-							<p class="meta-line" style="margin: 0;">{item.credits.join(' · ')}</p>
-						</div>
-
-						<div>
-							{item.url ? (
-								<a class="btn btn-sm" href={item.url} target="_blank" rel="noopener noreferrer">
-									{item.ctaLabel} ↗
+							<div>
+								<a
+									class="btn btn-outline-light btn-xs"
+									href={item.url}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									<Bi text={item.ctaLabel} /> ↗
 								</a>
-							) : (
-								<span class="badge-pending">{item.ctaLabel}</span>
-							)}
-						</div>
-					</article>
-				))
-			}
-		</div>
-
-		<div class="card" style="background: var(--surface-alt);">
-			<p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">{media.upcomingNote}</p>
+							</div>
+						</article>
+					))
+				}
+			</div>
 		</div>
 	</div>
 </section>
+
+<script is:inline>
+	(() => {
+		document.querySelectorAll('.video-facade').forEach((wrap) => {
+			const btn = wrap.querySelector('.video-play-btn');
+			if (!btn) return;
+			btn.addEventListener('click', () => {
+				const id = wrap.getAttribute('data-yt-id');
+				const title = wrap.getAttribute('data-yt-title') || 'AcidMusgø Live';
+				if (!id) return;
+				const iframe = document.createElement('iframe');
+				iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+				iframe.title = title;
+				iframe.allow =
+					'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+				iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+				iframe.allowFullscreen = true;
+				wrap.classList.remove('video-facade');
+				wrap.innerHTML = '';
+				wrap.appendChild(iframe);
+			});
+		});
+	})();
+</script>

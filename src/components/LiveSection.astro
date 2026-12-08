@@ -1,58 +1,173 @@
 ---
 import { dossier } from '../data/dossier';
+import Bi from './Bi.astro';
 
 const { live } = dossier;
+const base = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
 ---
 
-<section id="trayectoria" class="section">
-	<div class="container">
-		<div class="section-header">
-			<span class="section-kicker">{live.sectionNumber} / {live.sectionTitle}</span>
-			<h2 class="section-title">Hitos y formato de show</h2>
-			<p class="section-intro">{live.intro}</p>
+<section id="trayectoria" class="swiss-band">
+	<div class="swiss-shell">
+		<div class="swiss-rail">
+			<span class="rail-num">{live.sectionNumber}</span>
+			<span class="rail-label"><Bi text={live.sectionTitle} /></span>
 		</div>
 
-		<div class="milestone-list" style="margin-bottom: 2rem;">
-			{
-				live.milestones.map((item) => (
-					<article class="milestone-item">
-						<span class="milestone-date">{item.date}</span>
-						<div>
-							<h3 style="font-size: 1.05rem; margin-bottom: 0.2rem;">
-								{item.title} <span style="font-weight: 400; color: var(--text-muted);">— {item.venue}</span>
-							</h3>
-							<p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">{item.note}</p>
-						</div>
-						{item.highlight && (
-							<div>
-								<span class="badge-highlight">{item.highlight}</span>
+		<div class="swiss-content">
+			<div class="swiss-head">
+				<h2 class="brutal-h2">
+					<Bi text={live.headline} />
+				</h2>
+				<p class="swiss-lead">
+					<Bi text={live.intro} />
+				</p>
+			</div>
+
+			<div class="track-top-grid">
+				<div class="track-milestones">
+					{
+						live.milestones.map((item) => (
+							<article class="milestone-row">
+								<div class="milestone-top">
+									<div>
+										<span class="meta-label">
+											<Bi text={item.date} /> · {item.city}
+											{item.circuit && (
+												<>
+													{' '}
+													/ <Bi text={item.circuit} />
+												</>
+											)}
+										</span>
+										<h3 class="milestone-venue" style="margin-top: 0.35rem;">
+											{item.venue}
+										</h3>
+									</div>
+									<span class={`tag-soldout ${item.isSoldOut ? '' : 'is-neutral'}`}>
+										{item.badge}
+									</span>
+								</div>
+								<p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+									<Bi text={item.note} />
+								</p>
+							</article>
+						))
+					}
+				</div>
+
+				<aside class="specs-aside">
+					<div class="specs-aside-head">
+						<span class="meta-label">
+							<Bi text={live.specsTitle} />
+						</span>
+					</div>
+					<div class="specs-stack">
+						{
+							live.specs.map((spec) => (
+								<div class="spec-stack-row">
+									<span class="meta-label">
+										<Bi text={spec.label} />
+									</span>
+									<div class="spec-val">
+										<Bi text={spec.value} />
+									</div>
+								</div>
+							))
+						}
+					</div>
+				</aside>
+			</div>
+
+			<!-- ARCHIVO DE LOS 3 CARTELES -->
+			<div class="poster-archive-bar">
+				<span class="meta-label">
+					<Bi text={live.archiveTitle} />
+				</span>
+				<span class="meta-label no-print" style="opacity: 0.72;">
+					<Bi text={live.archiveHint} />
+				</span>
+			</div>
+
+			<div class="poster-grid-3">
+				{
+					live.posters.map((poster) => (
+						<figure class="poster-tile" style="margin: 0;">
+							<div class="poster-tile-top">
+								<span class="meta-label">{poster.fig}</span>
+								<span class={`tag-soldout ${poster.isSoldOut ? '' : 'is-neutral'}`}>
+									{poster.badge}
+								</span>
 							</div>
-						)}
-					</article>
-				))
-			}
-		</div>
 
-		<div class="spec-grid" style="margin-bottom: 2rem;">
-			{
-				live.showSpecs.map((spec) => (
-					<div class="spec-card">
-						<span class="spec-label">{spec.label}</span>
-						<div class="spec-value">{spec.value}</div>
-					</div>
-				))
-			}
-		</div>
+							<button
+								type="button"
+								class="poster-zoom-btn"
+								data-poster-src={`${base}images/${poster.file}`}
+								data-poster-alt={`${poster.venue} — AcidMusgø`}
+								data-poster-caption-es={poster.caption.es}
+								data-poster-caption-en={poster.caption.en}
+								aria-label={`Ampliar cartel ${poster.venue}`}
+							>
+								<img
+									src={`${base}images/${poster.file}`}
+									alt={`${poster.venue} — Cartel oficial AcidMusgø`}
+									loading="lazy"
+									decoding="async"
+								/>
+							</button>
 
-		<div class="grid-3">
-			{
-				live.gallerySlots.map((slot) => (
-					<div class="placeholder-box" style="aspect-ratio: 4 / 3;">
-						<span class="badge-pending">Galería</span>
-						<strong>{slot}</strong>
-					</div>
-				))
-			}
+							<figcaption class="poster-tile-foot">
+								<strong class="poster-tile-venue">{poster.venue}</strong>
+								<span class="meta-label">
+									<Bi text={poster.date} />
+								</span>
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
 		</div>
 	</div>
+
+	<dialog id="poster-lightbox" class="poster-lightbox no-print" aria-label="Vista ampliada del cartel">
+		<div class="lightbox-frame">
+			<div class="lightbox-bar">
+				<span class="meta-label" id="lightbox-caption" style="color: var(--ink-dark);"></span>
+				<button type="button" class="btn btn-outline-light btn-xs" id="lightbox-close">
+					<Bi text={{ es: 'Cerrar ×', en: 'Close ×' }} />
+				</button>
+			</div>
+			<img id="lightbox-img" src="" alt="" />
+		</div>
+	</dialog>
 </section>
+
+<script is:inline>
+	(() => {
+		const dialog = document.getElementById('poster-lightbox');
+		const img = document.getElementById('lightbox-img');
+		const caption = document.getElementById('lightbox-caption');
+		const closeBtn = document.getElementById('lightbox-close');
+		if (!(dialog instanceof HTMLDialogElement) || !(img instanceof HTMLImageElement)) return;
+
+		document.querySelectorAll('.poster-zoom-btn').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'es';
+				img.src = btn.getAttribute('data-poster-src') || '';
+				img.alt = btn.getAttribute('data-poster-alt') || '';
+				if (caption) {
+					caption.textContent =
+						btn.getAttribute(lang === 'en' ? 'data-poster-caption-en' : 'data-poster-caption-es') || '';
+				}
+				dialog.showModal();
+			});
+		});
+
+		closeBtn?.addEventListener('click', () => dialog.close());
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+	})();
+</script>
