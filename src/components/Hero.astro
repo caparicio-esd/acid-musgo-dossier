@@ -1,38 +1,78 @@
 ---
 import { dossier } from '../data/dossier';
+import AcidLogo from './AcidLogo.astro';
+import MossShader from './MossShader.astro';
+import Bi from './Bi.astro';
 
 const { hero, meta } = dossier;
 ---
 
 <section id="inicio" class="hero">
-	<div class="container hero-grid">
-		<div>
-			<div class="hero-meta">
-				<span>{meta.documentLabel}</span>
-				<span>·</span>
-				<span>{hero.location}</span>
-				<span>·</span>
-				<span>{meta.year}</span>
-			</div>
+	<MossShader />
 
-			<h1 class="hero-title">{hero.name}</h1>
+	<div class="hero-chrome-top">
+		<span class="hero-live-indicator">
+			<span class="hero-live-dot" aria-hidden="true"></span>
+			<Bi text={meta.documentLabel} /> · {meta.year}
+		</span>
+		<span>
+			MADRID · SEXTET ·{' '}
+			<a
+				href="https://www.instagram.com/acid_musgo/"
+				target="_blank"
+				rel="noopener noreferrer"
+				style="color: var(--pink);"
+			>
+				@ACID_MUSGO ↗
+			</a>
+		</span>
+	</div>
 
-			<ul class="tag-list" aria-label="Estilos musicales" style="margin-bottom: 1.4rem;">
-				{hero.genres.map((genre) => <li class="tag">{genre}</li>)}
-			</ul>
-
-			<p class="hero-pitch">{hero.pitch}</p>
-
-			<div class="button-row no-print">
-				<a class="btn btn-primary" href="#directo">Ver directo y música</a>
-				<a class="btn" href="#contacto">Contratación y contacto</a>
-			</div>
+	<div class="hero-stage">
+		<div class="hero-brutal-backdrop" aria-hidden="true">
+			<span class="hero-brutal-word">NEO-SOUL</span>
+			<span class="hero-brutal-word is-offset">AFRO-GROOVE</span>
 		</div>
 
-		<div class="placeholder-box hero-visual" role="img" aria-label={hero.heroImageLabel}>
-			<span class="badge-pending">Imagen pendiente</span>
-			<strong>{hero.heroImageLabel}</strong>
-			<span>{hero.heroImageHint}</span>
+		<div class="hero-centerpiece">
+			<h1 class="sr-only">{hero.name}</h1>
+			<div class="hero-logo-main">
+				<AcidLogo variant="stencil" label="AcidMusgø" />
+			</div>
+			<p class="hero-genre-line">{hero.genres.join(' / ')}</p>
+		</div>
+	</div>
+
+	<div class="hero-chrome-bottom">
+		<div class="hero-bottom-grid">
+			<div class="hero-bottom-cell">
+				<p class="hero-tagline-text">
+					<Bi text={hero.headline} />
+				</p>
+			</div>
+
+			<div class="hero-bottom-cell">
+				<div class="hero-kpi-strip">
+					{
+						hero.stats.map((stat) => (
+							<span>
+								<strong>{stat.value}</strong> <Bi text={stat.label} />
+							</span>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="hero-bottom-cell no-print">
+				<div class="hero-cta-group">
+					<a class="btn btn-light" href="#directo">
+						<Bi text={hero.primaryCta} /> ↓
+					</a>
+					<a class="btn btn-outline-light" href="#contacto">
+						<Bi text={hero.secondaryCta} />
+					</a>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>

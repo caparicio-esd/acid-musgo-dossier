@@ -1,0 +1,147 @@
+---
+/**
+ * Scroll Choreography — Swiss Brutalist Motion Engine
+ * - Top 2px reading progress bar
+ * - Active nav section indicator
+ * - Subtle GPU parallax on Hero backdrop & centerpiece
+ * - IntersectionObserver staggered architectural reveals
+ * - 100% safe fallback for reduced-motion, no-JS, and print
+ */
+---
+
+<script is:inline>
+	(() => {
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const progressBar = document.getElementById('scroll-progress-bar');
+		const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+		const sections = navLinks
+			.map((a) => {
+				const id = a.getAttribute('href')?.slice(1);
+				const el = id ? document.getElementById(id) : null;
+				return el ? { id, el, link: a } : null;
+			})
+			.filter(Boolean);
+
+		// 1. Scroll progress bar + Hero subtle parallax + Active nav tracking
+		const hero = document.getElementById('inicio');
+		const heroWords = Array.from(document.querySelectorAll('.hero-brutal-word'));
+		const heroCenter = document.querySelector('.hero-centerpiece');
+
+		let ticking = false;
+		const onScroll = () => {
+			if (ticking) return;
+			ticking = true;
+			requestAnimationFrame(() => {
+				const scrollY = window.scrollY || window.pageYOffset;
+				const docH = document.documentElement.scrollHeight - window.innerHeight;
+				const ratio = docH > 0 ? Math.min(1, Math.max(0, scrollY / docH)) : 0;
+
+				if (progressBar) {
+					progressBar.style.transform = `scaleX(${ratio})`;
+				}
+
+				// Subtle Hero parallax while hero is in viewport
+				if (!reducedMotion && hero) {
+					const heroH = hero.offsetHeight || 1;
+					if (scrollY <= heroH * 1.15) {
+						const p = Math.min(1, Math.max(0, scrollY / heroH));
+						if (heroWords[0]) {
+							heroWords[0].style.setProperty('--px', `${(-p * 54).toFixed(1)}px`);
+						}
+						if (heroWords[1]) {
+							heroWords[1].style.setProperty('--px', `${(p * 54).toFixed(1)}px`);
+						}
+						if (heroCenter instanceof HTMLElement) {
+							heroCenter.style.transform = `translate3d(0, ${(-p * 28).toFixed(1)}px, 0)`;
+							heroCenter.style.opacity = String(Math.max(0.25, 1 - p * 0.72));
+						}
+					}
+				}
+
+				// Active section in nav
+				const marker = scrollY + window.innerHeight * 0.32;
+				let currentId = '';
+				for (const item of sections) {
+					if (item && item.el.offsetTop <= marker) {
+						currentId = item.id;
+					}
+				}
+				sections.forEach((item) => {
+					if (!item) return;
+					item.link.classList.toggle('is-current', item.id === currentId);
+				});
+
+				ticking = false;
+			});
+		};
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+		onScroll();
+
+		if (reducedMotion) return;
+
+		// 2. Mark reveal targets cleanly across sections without touching semantic HTML
+		const registerGroup = (selector, mode = 'up', staggerMs = 0) => {
+			const nodes = Array.from(document.querySelectorAll(selector));
+			nodes.forEach((el, idx) => {
+				if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
+				el.setAttribute('data-reveal', mode);
+				if (staggerMs > 0) {
+					// Reset stagger per parent container so sibling grids cascade naturally
+					const parent = el.parentElement;
+					const siblings = parent
+						? Array.from(parent.children).filter((c) => c.matches(selector))
+						: nodes;
+					const localIdx = Math.max(0, siblings.indexOf(el));
+					el.style.setProperty('--reveal-delay', `${Math.min(localIdx, 7) * staggerMs}ms`);
+				}
+			});
+		};
+
+		registerGroup('.rail-num', 'up', 0);
+		registerGroup('.swiss-head .brutal-h2', 'up', 0);
+		registerGroup('.swiss-head .swiss-lead', 'up', 70);
+		registerGroup('.about-main', 'up', 0);
+		registerGroup('.editorial-photo-cell', 'shutter', 80);
+		registerGroup('.crew-cell', 'up', 55);
+		registerGroup('.crew-collab-bar', 'up', 0);
+		registerGroup('.media-cell', 'shutter', 110);
+		registerGroup('.milestone-row', 'up', 75);
+		registerGroup('.spec-stack-row', 'up', 55);
+		registerGroup('.poster-tile', 'shutter', 95);
+		registerGroup('.stage-pane', 'up', 0);
+		registerGroup('.patch-pane', 'up', 90);
+		registerGroup('.contact-email-band', 'up', 0);
+		registerGroup('.contact-col', 'up', 85);
+		registerGroup('.footer-brand-block', 'up', 0);
+
+		document.documentElement.classList.add('has-reveal');
+
+		const targets = Array.from(document.querySelectorAll('[data-reveal]'));
+		const io = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-revealed');
+						io.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.08, rootMargin: '0px 0px -5% 0px' }
+		);
+
+		targets.forEach((el) => io.observe(el));
+
+		// Safety net: ensure anything already above viewport is immediately revealed
+		requestAnimationFrame(() => {
+			targets.forEach((el) => {
+				const rect = el.getBoundingClientRect();
+				if (rect.top < window.innerHeight * 0.95) {
+					el.classList.add('is-revealed');
+					io.unobserve(el);
+				}
+			});
+		});
+	})();
+</script>
